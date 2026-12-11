@@ -6,6 +6,10 @@
 
 Algorithm design, mathematical analysis, pure-Python benchmark harness, printable technical report, and an interactive Next.js step-by-step visualizer covering **4 operational cases and 15 tasks**.
 
+- **Live Web App:** https://skynetix-hue.vercel.app
+- **Presentation Slides:** https://www.canva.com/d/yUx0z8q9uraZMhE
+- **Printable Report:** [SkyNetix_Technical_Report.pdf](report/SkyNetix_Technical_Report.pdf) | [SkyNetix_Technical_Report.html](report/SkyNetix_Technical_Report.html)
+
 ---
 
 ## Team Members
@@ -39,8 +43,8 @@ SKYNETIX/
 │   ├── assets/           # Brand logo SVG + 9 empirical SVG charts
 │   ├── SkyNetix_Technical_Report.html
 │   └── SkyNetix_Technical_Report.pdf
-└── mission-control/      # Interactive Next.js 16 + TypeScript step-by-step UI & VS Race Mode
-    ├── src/engine/       # Deterministic TypeScript trace engines matching Python outputs
+└── mission-control/      # Interactive Next.js 16 + TypeScript step-by-step UI & Compare Mode
+    ├── src/engine/       # Deterministic TypeScript trace engines matching Python outputs (17 tests)
     ├── src/components/   # Airspace radar hub, 15 task arenas, telemetry, audio, /report viewer
     └── public/           # Synced benchmarks.json, brand icon, and downloadable report assets
 ```
@@ -96,7 +100,7 @@ npm run dev
 
 Open **`http://localhost:3000`** to access:
 - **Airspace Fleet Map (`/`)** — interactive quad-sector navigation hub
-- **Task Arenas (`/sector/[caseId]/[taskId]`)** — live code tracing, play/pause/step-back controls, custom inputs, and split-screen **VS Race Mode**
+- **Task Arenas (`/sector/[caseId]/[taskId]`)** — live code tracing, play/pause/step-back controls, custom inputs, and split-screen **Compare Mode**
 - **Report Viewer (`/report`)** — embedded printable technical report with one-click PDF download and print trigger
 
 Run TypeScript engine verification & production checks:
