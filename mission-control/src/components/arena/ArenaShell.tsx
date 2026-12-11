@@ -77,7 +77,7 @@ function ArenaProvider<TState>({
 }) {
   return (
     <ArenaContext value={value as ArenaContextValue}>
-      <div className="mx-auto flex w-full max-w-[1480px] flex-1 flex-col gap-4 px-4 py-4 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[1480px] flex-1 flex-col gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
         {children}
       </div>
     </ArenaContext>
@@ -225,7 +225,7 @@ function CounterRow({
   return (
     <div
       className={`grid gap-1.5 ${
-        config?.showWorkOps ? "grid-cols-2 sm:grid-cols-5" : "grid-cols-4"
+        config?.showWorkOps ? "grid-cols-2 sm:grid-cols-5" : "grid-cols-2 sm:grid-cols-4"
       }`}
     >
       <CounterPill label={lbl?.comparisons ?? "Comparisons"} value={counters.comparisons} tone="sage" />
@@ -453,7 +453,7 @@ function ArenaStageFooter() {
           </button>
         </div>
 
-        <div className="flex min-w-[200px] flex-1 items-center gap-3">
+        <div className="flex w-full min-w-0 flex-1 items-center gap-3 sm:min-w-[200px]">
           <CustomSlider
             id="timeline-scrubber"
             ariaLabel="Execution step timeline"

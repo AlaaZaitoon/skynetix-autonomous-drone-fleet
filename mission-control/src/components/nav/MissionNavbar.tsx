@@ -46,14 +46,14 @@ export function MissionNavbar({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E4E1D8] bg-[#F6F5F0]/92 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
-        <div className="flex min-w-0 items-center gap-5">
+      <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-2.5">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <Link
             href="/"
             transitionTypes={["nav-arena"]}
-            className="group flex items-center gap-2.5 rounded-lg px-1.5 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A7D6B]"
+            className="group flex shrink-0 items-center gap-2 rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A7D6B] sm:gap-2.5 sm:px-1.5"
           >
-            <SkyNetixLogoMark size={30} className="shrink-0 transition-transform duration-150 group-hover:scale-105" />
+            <SkyNetixLogoMark size={28} className="shrink-0 transition-transform duration-150 group-hover:scale-105 sm:h-[30px] sm:w-[30px]" />
             <span className="text-sm font-bold tracking-tight text-[#1C2024]">
               SkyNetix
             </span>
@@ -105,13 +105,13 @@ export function MissionNavbar({
           </nav>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {/* Technical Report Route Button */}
           <Link
             href="/report"
             transitionTypes={["nav-arena"]}
             aria-current={activePage === "report" ? "page" : undefined}
-            className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-medium touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A7D6B] ${
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-2 py-1 text-xs font-medium touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A7D6B] sm:px-2.5 ${
               activePage === "report"
                 ? "border-[#B7D7CD] bg-[#E7F2EE] font-semibold text-[#1F5143]"
                 : "border-[#E4E1D8] bg-white text-[#1C2024] hover:border-[#CFCBBE] hover:bg-[#FAF9F5]"
@@ -132,8 +132,9 @@ export function MissionNavbar({
               type="button"
               aria-expanded={menuOpen}
               aria-haspopup="true"
+              aria-label="Jump to any task"
               onClick={() => setMenuOpen((v) => !v)}
-              className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-medium touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A7D6B] ${
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-2 py-1 text-xs font-medium touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A7D6B] sm:px-2.5 ${
                 menuOpen
                   ? "border-[#B7D7CD] bg-[#E7F2EE] text-[#1F5143]"
                   : "border-[#E4E1D8] bg-white text-[#1C2024] hover:border-[#CFCBBE]"
@@ -156,7 +157,7 @@ export function MissionNavbar({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.12 }}
-                  className="absolute right-0 top-full z-50 mt-2 max-h-[75vh] w-[300px] overflow-y-auto rounded-2xl border border-[#DEDAD0] bg-white p-2.5 shadow-[0_14px_34px_rgba(28,32,36,0.14)] sm:w-[360px]"
+                  className="fixed inset-x-3 top-[54px] z-50 max-h-[75vh] overflow-y-auto rounded-2xl border border-[#DEDAD0] bg-white p-2.5 shadow-[0_14px_34px_rgba(28,32,36,0.14)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[360px]"
                 >
                   <div className="space-y-2.5">
                     {SKYNETIX_SECTORS.map((sector) => {
@@ -205,8 +206,8 @@ export function MissionNavbar({
             </AnimatePresence>
           </div>
 
-          {/* Quiet Custom Sound Slider */}
-          <div className="flex min-h-9 items-center gap-2 rounded-xl border border-[#E4E1D8] bg-white px-2.5 py-1">
+          {/* Quiet Custom Sound Slider (icon-only mute button on narrow mobile, slider on sm+) */}
+          <div className="flex min-h-9 items-center gap-2 rounded-xl border border-[#E4E1D8] bg-white px-1.5 py-1 sm:px-2.5">
             <button
               type="button"
               onClick={() => {
@@ -222,23 +223,25 @@ export function MissionNavbar({
                 <Volume2 className="h-4 w-4 text-[#3A7D6B]" aria-hidden="true" />
               )}
             </button>
-            <CustomSlider
-              id="hud-volume"
-              ariaLabel="Sound effects volume"
-              min={0}
-              max={100}
-              step={5}
-              value={Math.round(audio.volume * 100)}
-              onChange={(val) => {
-                soundEngine.unlock();
-                soundEngine.setVolume(val / 100);
-                if (audio.muted && val > 0) {
-                  soundEngine.setMuted(false);
-                }
-              }}
-              accentHex="#3A7D6B"
-              className="w-16"
-            />
+            <div className="hidden sm:flex items-center">
+              <CustomSlider
+                id="hud-volume"
+                ariaLabel="Sound effects volume"
+                min={0}
+                max={100}
+                step={5}
+                value={Math.round(audio.volume * 100)}
+                onChange={(val) => {
+                  soundEngine.unlock();
+                  soundEngine.setVolume(val / 100);
+                  if (audio.muted && val > 0) {
+                    soundEngine.setMuted(false);
+                  }
+                }}
+                accentHex="#3A7D6B"
+                className="w-16"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -246,8 +249,17 @@ export function MissionNavbar({
       {/* Compact mobile sector navigation */}
       <nav
         aria-label="Cases Mobile"
-        className="flex md:hidden items-center gap-1.5 overflow-x-auto border-t border-[#E4E1D8] px-4 py-1.5"
+        className="flex md:hidden items-center gap-1.5 overflow-x-auto border-t border-[#E4E1D8] px-3 py-1.5"
       >
+        {(activeCaseId !== undefined || activePage === "report") && (
+          <Link
+            href="/"
+            transitionTypes={["nav-arena"]}
+            className="inline-flex min-h-7 shrink-0 items-center rounded-lg border border-[#E4E1D8] bg-white px-2.5 py-1 text-[11px] font-medium text-[#5A626A] transition-colors hover:text-[#1C2024] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A7D6B]"
+          >
+            Overview
+          </Link>
+        )}
         {SKYNETIX_SECTORS.map((sector) => {
           const firstTask = sector.tasks[0];
           const isActive = activeCaseId === sector.caseId;

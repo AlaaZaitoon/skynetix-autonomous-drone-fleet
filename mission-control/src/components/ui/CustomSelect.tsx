@@ -169,7 +169,7 @@ export function CustomSelect<T extends string = string>({
           }
           className="inline-flex min-h-9 items-center justify-between gap-2 rounded-xl border border-[#CFCBBE] bg-white px-3 py-1.5 text-xs font-medium text-[#1C2024] touch-manipulation transition-[border-color,box-shadow,background-color] hover:border-[#A8A296] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A7D6B]"
         >
-          <span className="max-w-[200px] truncate sm:max-w-[250px]">
+          <span className="max-w-[165px] truncate sm:max-w-[250px]">
             {selected?.label ?? "Select…"}
           </span>
           <ChevronDown
@@ -191,8 +191,8 @@ export function CustomSelect<T extends string = string>({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.12 }}
-              className={`absolute top-full z-50 mt-1.5 max-h-72 w-max min-w-full max-w-[290px] overflow-y-auto rounded-xl border border-[#DEDAD0] bg-white p-1.5 shadow-[0_12px_32px_rgba(28,32,36,0.12)] sm:max-w-[340px] ${
-                align === "right" ? "right-0" : "left-0"
+              className={`absolute top-full z-50 mt-1.5 max-h-72 w-max min-w-full max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-[#DEDAD0] bg-white p-1.5 shadow-[0_12px_32px_rgba(28,32,36,0.12)] sm:max-w-[340px] ${
+                align === "right" ? "left-0 sm:left-auto sm:right-0" : "left-0"
               }`}
             >
               {options.map((opt, idx) => {

@@ -72,10 +72,10 @@ function CapsuleForm({
 }) {
   return (
     <CapsuleContext value={{ accentHex }}>
-      <div className="ml-auto flex flex-col items-end gap-1">
+      <div className="flex w-full flex-col items-stretch gap-1 sm:ml-auto sm:w-auto sm:items-end">
         <form
           onSubmit={onSubmit}
-          className="flex flex-wrap items-center gap-1 rounded-xl border border-[#CFCBBE] bg-white p-1 focus-within:border-[#3A7D6B] focus-within:ring-2 focus-within:ring-[#3A7D6B]/15"
+          className="flex w-full flex-wrap items-center gap-1 rounded-xl border border-[#CFCBBE] bg-white p-1 focus-within:border-[#3A7D6B] focus-within:ring-2 focus-within:ring-[#3A7D6B]/15 sm:w-auto"
         >
           {children}
         </form>
@@ -112,7 +112,7 @@ function CapsuleField({
   widthClass?: string;
 }) {
   return (
-    <div className="flex items-center gap-1.5 pl-1.5">
+    <div className="flex min-w-0 flex-1 items-center gap-1.5 pl-1.5 sm:flex-initial">
       {prefixLabel && (
         <label
           htmlFor={id}
@@ -135,7 +135,7 @@ function CapsuleField({
         placeholder={placeholder}
         spellCheck={false}
         autoComplete="off"
-        className={`${widthClass} bg-transparent px-1 py-0.5 font-mono text-[11px] text-[#1C2024] placeholder:text-[#636B73] focus:outline-none`}
+        className={`min-w-0 flex-1 sm:flex-initial ${widthClass} bg-transparent px-1 py-0.5 font-mono text-[11px] text-[#1C2024] placeholder:text-[#636B73] focus:outline-none`}
       />
     </div>
   );

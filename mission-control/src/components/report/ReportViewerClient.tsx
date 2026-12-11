@@ -20,10 +20,10 @@ export function ReportViewerClient() {
     <ViewTransition default="none" enter="vt-fade-in" exit="vt-fade-out">
       <main
         id="main-content"
-        className="mx-auto flex w-full max-w-[1480px] flex-1 flex-col gap-4 px-4 py-5 sm:px-6"
+        className="mx-auto flex w-full max-w-[1480px] flex-1 flex-col gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-5"
       >
         {/* Editorial Report Action Bar */}
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E4E1D8] bg-white px-5 py-4 shadow-[0_1px_3px_rgba(28,32,36,0.04)]">
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E4E1D8] bg-white px-4 py-3.5 shadow-[0_1px_3px_rgba(28,32,36,0.04)] sm:gap-4 sm:px-5 sm:py-4">
           <div className="flex items-start gap-3">
             <SkyNetixLogoMark size={42} className="mt-0.5 shrink-0" />
             <div>
@@ -86,7 +86,7 @@ export function ReportViewerClient() {
             ref={iframeRef}
             src="/report/SkyNetix_Technical_Report.html?embed=1"
             title="SkyNetix Autonomous Drone Fleet Technical Report"
-            className="h-[calc(100vh-205px)] min-h-[760px] w-full border-0 bg-[#FAF9F5]"
+            className="h-[72vh] min-h-[520px] w-full border-0 bg-[#FAF9F5] sm:h-[calc(100vh-205px)] sm:min-h-[760px]"
           />
         </section>
       </main>
