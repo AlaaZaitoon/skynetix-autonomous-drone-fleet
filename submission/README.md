@@ -8,10 +8,11 @@ Pure **Python 3 Standard Library** implementation of all 4 Cases and 15 Tasks (`
 
 | Student Name | Member ID | Assigned Scope |
 | --- | --- | --- |
-| Alaa Abdelmagid | `8241626` | Case 1 (`Tasks 1.1–1.4`) & Test Harness |
-| Abdullah Elbadry | `8241629` | Case 2 (`Tasks 2.1–2.4`) & `W=100` Hand-Trace |
+| Alaa Abdelmagid | `8241626` | Case 1 (`Tasks 1.1–1.4`) & Interactive UI Architecture |
+| Abdullah Elbadry | `8241629` | Case 2 (`Tasks 2.1–2.3`) & `W=100` Hand-Trace |
 | Abdulsalam Salim | `8241597` | Case 3 (`Tasks 3.1–3.4`) & Recurrence Proofs |
-| Karim Amr | `8241368` | Case 4 (`F1–F9` Audit & Optimization) & UI |
+| Karim Amr | `8241368` | Case 4 (`Tasks 4.1–4.3`: `F1–F9` Audit & Optimization) |
+| Omar Abdelghany | `8241592` | Case 2 (`Task 2.4`), Test Harness, Benchmarks & Report |
 
 ---
 

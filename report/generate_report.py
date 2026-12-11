@@ -480,12 +480,12 @@ def _render_cover_and_exec(b: dict[str, Any]) -> str:
           <tr>
             <td>Alaa Abdelmagid</td>
             <td class="nowrap">8241626</td>
-            <td>Case 1 (Tasks 1.1–1.4) &amp; Test Harness</td>
+            <td>Case 1 (Tasks 1.1–1.4) &amp; Interactive UI Architecture</td>
           </tr>
           <tr>
             <td>Abdullah Elbadry</td>
             <td class="nowrap">8241629</td>
-            <td>Case 2 (Tasks 2.1–2.4) &amp; W=100 Hand-Trace</td>
+            <td>Case 2 (Tasks 2.1–2.3) &amp; W=100 kg Hand-Trace</td>
           </tr>
           <tr>
             <td>Abdulsalam Salim</td>
@@ -495,7 +495,12 @@ def _render_cover_and_exec(b: dict[str, Any]) -> str:
           <tr>
             <td>Karim Amr</td>
             <td class="nowrap">8241368</td>
-            <td>Case 4 (F1–F9 Audit &amp; Optimization) &amp; UI</td>
+            <td>Case 4 (Tasks 4.1–4.3: F1–F9 Audit &amp; Optimization)</td>
+          </tr>
+          <tr>
+            <td>Omar Abdelghany</td>
+            <td class="nowrap">8241592</td>
+            <td>Case 2 (Task 2.4), Test Harness, Benchmarks &amp; Report</td>
           </tr>
         </tbody>
       </table>
