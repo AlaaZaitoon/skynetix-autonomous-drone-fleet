@@ -1,0 +1,34 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Node.js & Next.js (mission-control)
+**/node_modules/
+mission-control/.next/
+mission-control/out/
+mission-control/build/
+mission-control/coverage/
+mission-control/.vercel/
+mission-control/*.tsbuildinfo
+mission-control/next-env.d.ts
+mission-control/.env*
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Internal planning notes & agent workspace files
+.agents/
+docs/
+SKYNETIX_MASTER_PROMPT.md
+SkyNetix_Algorithm_Design_Project_CS201.md

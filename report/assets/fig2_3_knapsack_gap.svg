@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 245" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 2.3: 0/1 Knapsack Greedy Error Histogram (200 Trials, n = 12)">
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 2.3: 0/1 Knapsack Greedy Error Histogram (200 Trials, n = 12)</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">Greedy hits exact DP optimum on 52.5% of trials (misses 47.5%, max gap 10.8871%)</text>
+<line x1="72" y1="209.0" x2="638" y2="209.0" stroke="#94A3B8"/>
+<text x="64" y="212.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="72" y1="136.5" x2="638" y2="136.5" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="139.5" text-anchor="end" font-size="9.5" fill="#475569">60.37</text>
+<line x1="72" y1="64.0" x2="638" y2="64.0" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">120.75</text>
+<rect x="107.6" y="82.9" width="42.0" height="126.1" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="128.6" y="78.9" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">105</text>
+<text x="128.6" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">0% (Exact)</text>
+<rect x="220.8" y="157.4" width="42.0" height="51.6" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="241.8" y="153.4" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">43</text>
+<text x="241.8" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">(0, 2%]</text>
+<rect x="334.0" y="159.8" width="42.0" height="49.2" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="355.0" y="155.8" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">41</text>
+<text x="355.0" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">(2, 5%]</text>
+<rect x="447.2" y="201.8" width="42.0" height="7.2" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="468.2" y="197.8" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">6</text>
+<text x="468.2" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">(5, 8%]</text>
+<rect x="560.4" y="203.0" width="42.0" height="6.0" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="581.4" y="199.0" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">5</text>
+<text x="581.4" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">&gt; 8%</text>
+<text x="12" y="136.5" font-size="9" font-weight="700" fill="#64748B" transform="rotate(-90 12 136.5)" text-anchor="middle">Instances Count</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 245" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 3.2: Per-Module Battery Wear for n = 5 (2^(n-i) Moves * i)">
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 3.2: Per-Module Battery Wear for n = 5 (2^(n-i) Moves * i)</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">Modules 1 and 2 tie at max wear 2^(n-1) = 16 despite different weights</text>
+<line x1="72" y1="209.0" x2="638" y2="209.0" stroke="#94A3B8"/>
+<text x="64" y="212.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="72" y1="136.5" x2="638" y2="136.5" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="139.5" text-anchor="end" font-size="9.5" fill="#475569">9.20</text>
+<line x1="72" y1="64.0" x2="638" y2="64.0" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">18.40</text>
+<rect x="107.6" y="82.9" width="42.0" height="126.1" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="128.6" y="78.9" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">16 PEAK</text>
+<text x="128.6" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">M1 (16x)</text>
+<rect x="220.8" y="82.9" width="42.0" height="126.1" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="241.8" y="78.9" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">16 PEAK</text>
+<text x="241.8" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">M2 (8x)</text>
+<rect x="334.0" y="114.4" width="42.0" height="94.6" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="355.0" y="110.4" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">12</text>
+<text x="355.0" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">M3 (4x)</text>
+<rect x="447.2" y="146.0" width="42.0" height="63.0" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="468.2" y="142.0" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">8</text>
+<text x="468.2" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">M4 (2x)</text>
+<rect x="560.4" y="169.6" width="42.0" height="39.4" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="581.4" y="165.6" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">5</text>
+<text x="581.4" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">M5 (1x)</text>
+<text x="12" y="136.5" font-size="9" font-weight="700" fill="#64748B" transform="rotate(-90 12 136.5)" text-anchor="middle">Wear Credits</text>
+</svg>

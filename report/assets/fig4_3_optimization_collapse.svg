@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 245" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 4.3: Slowest Fragments — Calls (Measured/Est.) vs Matrix Opt">
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 4.3: Slowest Fragments — Calls (Measured/Est.) vs Matrix Opt</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">F5(40) ~ 2.20T calls (~54.21h est.); F8(40) = 331.2M calls vs 56 Matrix ops</text>
+<rect x="16.0" y="44" width="9" height="9" rx="2" fill="#E11D48"/><text x="29.0" y="52" font-size="9.8" font-weight="600" fill="#334155">F5 Unopt (2^n)</text><rect x="128.0" y="44" width="9" height="9" rx="2" fill="#0284C7"/><text x="141.0" y="52" font-size="9.8" font-weight="600" fill="#334155">F8 Matrix O(log n)</text>
+<line x1="72" y1="209.0" x2="638" y2="209.0" stroke="#94A3B8"/>
+<text x="64" y="212.0" text-anchor="end" font-size="9.5" fill="#475569">10^0.0</text>
+<line x1="72" y1="136.5" x2="638" y2="136.5" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="139.5" text-anchor="end" font-size="9.5" fill="#475569">10^7.1</text>
+<line x1="72" y1="64.0" x2="638" y2="64.0" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">10^14.2</text>
+<rect x="98.8" y="175.2" width="42.0" height="33.8" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="119.8" y="171.2" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">2,047</text>
+<rect x="144.8" y="192.7" width="42.0" height="16.3" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="165.8" y="188.7" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">40 ops</text>
+<text x="142.8" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n=10 (F5 vs F8)</text>
+<rect x="240.2" y="144.4" width="42.0" height="64.6" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="261.2" y="140.4" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">2.1M</text>
+<rect x="286.2" y="191.8" width="42.0" height="17.2" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="307.2" y="187.8" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">48 ops</text>
+<text x="284.2" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n=20 (F5 vs F8)</text>
+<rect x="381.8" y="113.7" width="42.0" height="95.3" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="402.8" y="109.7" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">2147.5M</text>
+<rect x="427.8" y="190.5" width="42.0" height="18.5" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="448.8" y="186.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">64 ops</text>
+<text x="425.8" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n=30 (F5 vs F8)</text>
+<rect x="523.2" y="82.9" width="42.0" height="126.1" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="544.2" y="78.9" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">2.20T</text>
+<rect x="569.2" y="191.1" width="42.0" height="17.9" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="590.2" y="187.1" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">56 ops</text>
+<text x="567.2" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n=40 (F5 vs F8)</text>
+<text x="12" y="136.5" font-size="9" font-weight="700" fill="#64748B" transform="rotate(-90 12 136.5)" text-anchor="middle">log10(Calls / Ops)</text>
+</svg>

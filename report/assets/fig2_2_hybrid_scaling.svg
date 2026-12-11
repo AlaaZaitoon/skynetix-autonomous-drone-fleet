@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 2.2: Hybrid Cargo Runtime (k = 8 Whole Crates, Varying Bulk m)">
+<defs>
+<linearGradient id="fig2_2-grad-0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E11D48" stop-opacity="0.16"/><stop offset="100%" stop-color="#E11D48" stop-opacity="0.01"/></linearGradient>
+<linearGradient id="fig2_2-grad-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="0.16"/><stop offset="100%" stop-color="#059669" stop-opacity="0.01"/></linearGradient>
+</defs>
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 2.2: Hybrid Cargo Runtime (k = 8 Whole Crates, Varying Bulk m)</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">Pre-sorted prefix sums + binary search avoid re-scanning each subset</text>
+<circle cx="22.0" cy="49" r="4" fill="#E11D48"/><text x="30.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">V1 Naive O(2^k m)</text>
+<circle cx="150.0" cy="49" r="4" fill="#059669"/><text x="158.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">V2 Prefix + BS</text>
+<line x1="68" y1="222.0" x2="636" y2="222.0" stroke="#94A3B8" stroke-width="1"/>
+<text x="60" y="225.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="68" y1="182.5" x2="636" y2="182.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="185.5" text-anchor="end" font-size="9.5" fill="#475569">182.46</text>
+<line x1="68" y1="143.0" x2="636" y2="143.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="146.0" text-anchor="end" font-size="9.5" fill="#475569">364.92</text>
+<line x1="68" y1="103.5" x2="636" y2="103.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="106.5" text-anchor="end" font-size="9.5" fill="#475569">547.37</text>
+<line x1="68" y1="64.0" x2="636" y2="64.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">729.83</text>
+<line x1="68.0" y1="222" x2="68.0" y2="226" stroke="#94A3B8"/>
+<text x="68.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">50</text>
+<line x1="257.3" y1="222" x2="257.3" y2="226" stroke="#94A3B8"/>
+<text x="257.3" y="244" text-anchor="middle" font-size="9.5" fill="#334155">200</text>
+<line x1="446.7" y1="222" x2="446.7" y2="226" stroke="#94A3B8"/>
+<text x="446.7" y="244" text-anchor="middle" font-size="9.5" fill="#334155">600</text>
+<line x1="636.0" y1="222" x2="636.0" y2="226" stroke="#94A3B8"/>
+<text x="636.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">1200</text>
+<path d="M68.0,218.4 L257.3,203.9 L446.7,160.7 L636.0,80.9 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig2_2-grad-0)"/>
+<path d="M68.0,218.4 L257.3,203.9 L446.7,160.7 L636.0,80.9" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="218.4" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>V1 Naive O(2^k m) (Divisible Bulk Containers (m)=50): 16.75 Runtime (ms)</title></circle>
+<circle cx="257.3" cy="203.9" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>V1 Naive O(2^k m) (Divisible Bulk Containers (m)=200): 83.45 Runtime (ms)</title></circle>
+<circle cx="446.7" cy="160.7" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>V1 Naive O(2^k m) (Divisible Bulk Containers (m)=600): 283.07 Runtime (ms)</title></circle>
+<circle cx="636.0" cy="80.9" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>V1 Naive O(2^k m) (Divisible Bulk Containers (m)=1200): 651.64 Runtime (ms)</title></circle>
+<path d="M68.0,221.9 L257.3,221.7 L446.7,221.5 L636.0,221.3 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig2_2-grad-1)"/>
+<path d="M68.0,221.9 L257.3,221.7 L446.7,221.5 L636.0,221.3" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="221.9" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>V2 Prefix + BS (Divisible Bulk Containers (m)=50): 0.449 Runtime (ms)</title></circle>
+<circle cx="257.3" cy="221.7" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>V2 Prefix + BS (Divisible Bulk Containers (m)=200): 1.17 Runtime (ms)</title></circle>
+<circle cx="446.7" cy="221.5" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>V2 Prefix + BS (Divisible Bulk Containers (m)=600): 2.13 Runtime (ms)</title></circle>
+<circle cx="636.0" cy="221.3" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>V2 Prefix + BS (Divisible Bulk Containers (m)=1200): 3.39 Runtime (ms)</title></circle>
+<text x="74" y="75" font-size="9" font-weight="700" fill="#64748B">RUNTIME (MS)</text>
+<text x="352.0" y="257" text-anchor="middle" font-size="9" font-weight="600" fill="#64748B">Divisible Bulk Containers (m)</text>
+</svg>

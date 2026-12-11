@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyNetix Autonomous Drone Fleet — Technical Report</title>
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --surface: #F8FAFC;
+      --surface-blue: #EFF6FF;
+      --surface-amber: #FFFBEB;
+      --surface-rose: #FFF1F2;
+      --surface-emerald: #ECFDF5;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --border: #CBD5E1;
+      --accent-cyan: #0284C7;
+      --accent-amber: #B45309;
+      --accent-rose: #BE123C;
+      --accent-emerald: #047857;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #E2E8F0;
+      color: var(--ink);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.52;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 10px 20px;
+      border-bottom: 2px solid #0284C7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .toolbar nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .toolbar a {
+      color: #7DD3FC;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 3px 8px;
+      border: 1px solid #1E293B;
+      border-radius: 4px;
+    }
+    .toolbar a:hover { background: #1E293B; }
+    .print-btn {
+      background: #0284C7;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #0369A1; }
+
+    .document {
+      max-width: 210mm;
+      margin: 18px auto 40px auto;
+      background: var(--paper);
+      padding: 16mm 15mm 18mm 15mm;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .cover-page {
+      border: 1.5px solid var(--border);
+      border-top: 6px solid #3A7D6B;
+      background: linear-gradient(180deg, #FAF9F5 0%, #FFFFFF 42%);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+    }
+    .cover-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .cover-brand svg {
+      flex-shrink: 0;
+    }
+    .brand-bars {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .brand-bars span {
+      height: 3.5px;
+      width: 42px;
+      border-radius: 2px;
+    }
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .eyebrow {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 23pt;
+      line-height: 1.18;
+      margin: 6px 0 8px 0;
+      color: #0F172A;
+    }
+    h2.section-title {
+      font-size: 15.5pt;
+      border-bottom: 2px solid var(--accent-cyan);
+      padding-bottom: 4px;
+      margin: 22px 0 10px 0;
+      color: #0F172A;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3.task-title {
+      font-size: 12pt;
+      color: #0C4A6E;
+      margin: 16px 0 6px 0;
+      border-left: 4px solid var(--accent-cyan);
+      padding-left: 9px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h4 {
+      font-size: 10.2pt;
+      margin: 10px 0 4px 0;
+      color: #1E293B;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p { margin: 6px 0 8px 0; }
+    ul, ol { margin: 5px 0 8px 0; padding-left: 20px; }
+    li { margin-bottom: 3px; }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.8pt;
+      background: #F1F5F9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0F172A;
+      overflow-wrap: anywhere;
+    }
+    pre.code-block {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.2pt;
+      line-height: 1.42;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 3.5px solid #334155;
+      border-radius: 6px;
+      padding: 9px 11px;
+      margin: 7px 0 10px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 8.5pt;
+      font-variant-numeric: tabular-nums;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 4.5px 6px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+    th {
+      background: #F1F5F9;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: Consolas, "Courier New", monospace;
+      white-space: nowrap;
+    }
+    td.nowrap, th.nowrap {
+      white-space: nowrap;
+    }
+    tr.highlight-row { background: #ECFDF5; font-weight: 600; }
+    tr.warn-row { background: #FFF1F2; }
+
+    .proof-box, .callout-info, .callout-warn, .callout-pass {
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 8px 0 10px 0;
+      border: 1px solid #CBD5E1;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .proof-box { background: var(--surface-blue); border-left: 4px solid var(--accent-cyan); }
+    .callout-info { background: var(--surface); border-left: 4px solid #64748B; }
+    .callout-warn { background: var(--surface-amber); border-left: 4px solid var(--accent-amber); }
+    .callout-defect {
+      background: var(--surface-rose);
+      border: 1px solid #FECDD3;
+      border-left: 4px solid var(--accent-rose);
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 8px 0 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .callout-pass { background: var(--surface-emerald); border-left: 4px solid var(--accent-emerald); }
+
+    .math-line {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 10.5pt;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 5px 9px;
+      border-radius: 4px;
+      margin: 4px 0;
+      border: 1px solid #E2E8F0;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.05;
+      margin: 0 2px;
+    }
+    .frac > span:first-child {
+      border-bottom: 1px solid #0F172A;
+      padding: 0 3px 1px 3px;
+    }
+    .frac > span:last-child { padding: 1px 3px 0 3px; }
+
+    .chart-card {
+      margin: 10px 0 12px 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .chart-card figcaption {
+      margin-top: 4px;
+      font-size: 8.5pt;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+    .badge {
+      display: inline-block;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 7.6pt;
+      font-weight: 700;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+    table .badge {
+      white-space: normal;
+      font-size: 7.3pt;
+    }
+    .badge-ok { color: var(--accent-emerald); background: var(--surface-emerald); }
+    .badge-warn { color: var(--accent-amber); background: var(--surface-amber); }
+    .badge-err { color: var(--accent-rose); background: var(--surface-rose); }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm 14mm 16mm 14mm;
+    }
+    @page :first {
+      margin: 12mm;
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .document {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        box-shadow: none;
+      }
+      pre.code-block {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    }
+
+    body.embedded-view {
+      background: #FAF9F5;
+    }
+    body.embedded-view .toolbar {
+      display: none !important;
+    }
+    body.embedded-view .document {
+      margin: 14px auto;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      border: 1px solid #DEDAD0;
+    }
+    </style>
+</head>
+<body>
+  
+    <header class="toolbar no-print">
+      <div class="toolbar-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64" fill="none" role="img" aria-label="SkyNetix Drone Emblem"><rect x="2" y="2" width="60" height="60" rx="15" fill="#FAF9F5" stroke="#DEDAD0" stroke-width="2" /><circle cx="32" cy="32" r="23" stroke="#E4E1D8" stroke-width="1.2" stroke-dasharray="3 3" /><line x1="32" y1="6" x2="32" y2="10" stroke="#CFCBBE" stroke-width="1.5" stroke-linecap="round" /><line x1="32" y1="54" x2="32" y2="58" stroke="#CFCBBE" stroke-width="1.5" stroke-linecap="round" /><line x1="6" y1="32" x2="10" y2="32" stroke="#CFCBBE" stroke-width="1.5" stroke-linecap="round" /><line x1="54" y1="32" x2="58" y2="32" stroke="#CFCBBE" stroke-width="1.5" stroke-linecap="round" /><line x1="17" y1="17" x2="47" y2="47" stroke="#1C2024" stroke-width="3.2" stroke-linecap="round" /><line x1="47" y1="17" x2="17" y2="47" stroke="#1C2024" stroke-width="3.2" stroke-linecap="round" /><circle cx="16.5" cy="16.5" r="8.5" fill="#E7F2EE" fill-opacity="0.92" stroke="#3A7D6B" stroke-width="1.5" stroke-dasharray="14 5" /><circle cx="16.5" cy="16.5" r="3.4" fill="#3A7D6B" /><circle cx="16.5" cy="16.5" r="1.2" fill="#FFFFFF" /><circle cx="47.5" cy="16.5" r="8.5" fill="#F9F0E1" fill-opacity="0.92" stroke="#C07D28" stroke-width="1.5" stroke-dasharray="14 5" /><circle cx="47.5" cy="16.5" r="3.4" fill="#C07D28" /><circle cx="47.5" cy="16.5" r="1.2" fill="#FFFFFF" /><circle cx="16.5" cy="47.5" r="8.5" fill="#F0ECF6" fill-opacity="0.92" stroke="#6F5891" stroke-width="1.5" stroke-dasharray="14 5" /><circle cx="16.5" cy="47.5" r="3.4" fill="#6F5891" /><circle cx="16.5" cy="47.5" r="1.2" fill="#FFFFFF" /><circle cx="47.5" cy="47.5" r="8.5" fill="#FAECEB" fill-opacity="0.92" stroke="#BE5450" stroke-width="1.5" stroke-dasharray="14 5" /><circle cx="47.5" cy="47.5" r="3.4" fill="#BE5450" /><circle cx="47.5" cy="47.5" r="1.2" fill="#FFFFFF" /><path d="M32 18.5 L40 26.5 L40 37.5 L32 45.5 L24 37.5 L24 26.5 Z" fill="#1C2024" stroke="#FFFFFF" stroke-width="1.4" /><path d="M28.2 32 L32 26.2 L35.8 32" stroke="#FAF9F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="32" cy="36.8" r="2.1" fill="#3A7D6B" /></svg>
+        <div><strong>SkyNetix Technical Report</strong> &middot; Printable A4 Edition (from <code>benchmarks.json</code>)</div>
+      </div>
+      <nav aria-label="Report Sections">
+        <a href="#sec-exec">Summary</a>
+        <a href="#sec-case1">Case 1</a>
+        <a href="#sec-case2">Case 2</a>
+        <a href="#sec-case3">Case 3</a>
+        <a href="#sec-case4">Case 4</a>
+      </nav>
+      <button type="button" class="print-btn" onclick="window.print()">Print / Export PDF</button>
+    </header>
+    
+  <main class="document">
+    
+    <section class="cover-page" id="sec-cover">
+      <div class="cover-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="66" height="66" viewBox="0 0 64 64" fill="none" role="img" aria-label="SkyNetix Drone Emblem"><rect x="2" y="2" width="60" height="60" rx="15" fill="#FAF9F5" stroke="#DEDAD0" stroke-width="2" /><circle cx="32" cy="32" r="23" stroke="#E4E1D8" stroke-width="1.2" stroke-dasharray="3 3" /><line x1="32" y1="6" x2="32" y2="10" stroke="#CFCBBE" stroke-width="1.5" stroke-linecap="round" /><line x1="32" y1="54" x2="32" y2="58" stroke="#CFCBBE" stroke-width="1.5" stroke-linecap="round" /><line x1="6" y1="32" x2="10" y2="32" stroke="#CFCBBE" stroke-width="1.5" stroke-linecap="round" /><line x1="54" y1="32" x2="58" y2="32" stroke="#CFCBBE" stroke-width="1.5" stroke-linecap="round" /><line x1="17" y1="17" x2="47" y2="47" stroke="#1C2024" stroke-width="3.2" stroke-linecap="round" /><line x1="47" y1="17" x2="17" y2="47" stroke="#1C2024" stroke-width="3.2" stroke-linecap="round" /><circle cx="16.5" cy="16.5" r="8.5" fill="#E7F2EE" fill-opacity="0.92" stroke="#3A7D6B" stroke-width="1.5" stroke-dasharray="14 5" /><circle cx="16.5" cy="16.5" r="3.4" fill="#3A7D6B" /><circle cx="16.5" cy="16.5" r="1.2" fill="#FFFFFF" /><circle cx="47.5" cy="16.5" r="8.5" fill="#F9F0E1" fill-opacity="0.92" stroke="#C07D28" stroke-width="1.5" stroke-dasharray="14 5" /><circle cx="47.5" cy="16.5" r="3.4" fill="#C07D28" /><circle cx="47.5" cy="16.5" r="1.2" fill="#FFFFFF" /><circle cx="16.5" cy="47.5" r="8.5" fill="#F0ECF6" fill-opacity="0.92" stroke="#6F5891" stroke-width="1.5" stroke-dasharray="14 5" /><circle cx="16.5" cy="47.5" r="3.4" fill="#6F5891" /><circle cx="16.5" cy="47.5" r="1.2" fill="#FFFFFF" /><circle cx="47.5" cy="47.5" r="8.5" fill="#FAECEB" fill-opacity="0.92" stroke="#BE5450" stroke-width="1.5" stroke-dasharray="14 5" /><circle cx="47.5" cy="47.5" r="3.4" fill="#BE5450" /><circle cx="47.5" cy="47.5" r="1.2" fill="#FFFFFF" /><path d="M32 18.5 L40 26.5 L40 37.5 L32 45.5 L24 37.5 L24 26.5 Z" fill="#1C2024" stroke="#FFFFFF" stroke-width="1.4" /><path d="M28.2 32 L32 26.2 L35.8 32" stroke="#FAF9F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="32" cy="36.8" r="2.1" fill="#3A7D6B" /></svg>
+        <div>
+          <div class="eyebrow">SkyNetix Autonomous Drone Fleet — Technical Report</div>
+          <h1 style="margin: 3px 0 0 0;">SkyNetix Autonomous Drone Fleet</h1>
+          <div class="brand-bars" aria-hidden="true">
+            <span style="background:#3A7D6B"></span>
+            <span style="background:#C07D28"></span>
+            <span style="background:#6F5891"></span>
+            <span style="background:#BE5450"></span>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:11pt;color:#334155;margin:10px 0 14px 0;">
+        Algorithm Complexity, Proofs, Benchmarks, and Optimization Results (All 15 Tasks)
+      </p>
+
+      <div class="callout-info">
+        <strong>Test Environment:</strong>
+        Python <code>3.14.4</code> (Standard Library Only) | Benchmark Mode: <code>FULL</code>
+      </div>
+
+      <!-- EDIT TEAM METADATA START -->
+      <h4>Team Details</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Member ID</th>
+            <th>Assigned Case &amp; Modules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alaa Abdelmagid</td>
+            <td class="nowrap">8241626</td>
+            <td>Case 1 (Tasks 1.1–1.4) &amp; Test Harness</td>
+          </tr>
+          <tr>
+            <td>Abdullah Elbadry</td>
+            <td class="nowrap">8241629</td>
+            <td>Case 2 (Tasks 2.1–2.4) &amp; W=100 Hand-Trace</td>
+          </tr>
+          <tr>
+            <td>Abdulsalam Salim</td>
+            <td class="nowrap">8241597</td>
+            <td>Case 3 (Tasks 3.1–3.4) &amp; Recurrence Proofs</td>
+          </tr>
+          <tr>
+            <td>Karim Amr</td>
+            <td class="nowrap">8241368</td>
+            <td>Case 4 (F1–F9 Audit &amp; Optimization) &amp; UI</td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- EDIT TEAM METADATA END -->
+
+      <h4>Project Structure</h4>
+      <ul>
+        <li><strong>Grading Code (<code>submission/</code>):</strong> Pure Python 3 stdlib across <code>Case_1/</code>–<code>Case_4/</code>, <code>harness/metrics.py</code>, and 32 unit tests.</li>
+        <li><strong>Interactive Visualizer (<code>mission-control/</code>):</strong> Next.js app that steps through each algorithm synced to <code>benchmarks.json</code>.</li>
+        <li><strong>Printable Report (<code>report/</code>):</strong> Offline HTML5 + SVG report built directly from <code>submission/output/benchmarks.json</code>.</li>
+      </ul>
+    </section>
+
+    <section class="page-break" id="sec-exec">
+      <h2 class="section-title">Summary of Results</h2>
+      <p>
+        Summary of all four cases (15 tasks, code fragments <code>F1–F9</code>, and the
+        <code>W = 100 kg</code> hand-trace example) backed by pure-Python benchmark counts and runtimes.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th class="nowrap">Task</th>
+            <th>Core Problem</th>
+            <th>Paradigms Compared</th>
+            <th>Optimal Tight Bound</th>
+            <th>Key Theoretical / Empirical Finding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1.1</td><td>Priority-Ratio Sort</td><td>Insertion, Selection, Merge, Quick-Med3, Adaptive</td><td>&Theta;(N log N) / &Theta;(N+inv)</td><td>Quick/Merge save ~83 min vs Selection @ N=10^6; Adaptive skips excess shifts</td></tr>
+          <tr><td>1.2</td><td>Duplicate Packet ID</td><td>Brute Force vs Sort-then-Scan</td><td>&Theta;(N log N)</td><td>Hardware crossover at N0 = 48 (time), N0 = 8 (comps)</td></tr>
+          <tr><td>1.3</td><td>NFZ Lookups</td><td>Linear vs Iterative/Recursive Binary Search</td><td>&Theta;(log N)</td><td>21 calls (-1 incl.) / 20 (excl.) @ 10^6; break-even q* = 40</td></tr>
+          <tr><td>1.4</td><td>Live Update Merge</td><td>Append+Sort (A), Two-Pointer (B), Binary Insert+Shift (C)</td><td>&Theta;(n + m) (B)</td><td>B hits 2.50ms vs C 2742.10ms (50.4M shifts) at n=m=10,000</td></tr>
+          <tr><td>2.1</td><td>Fractional Cargo</td><td>Greedy Ratio vs Value vs Weight + Hand-Trace</td><td>&Theta;(n log n)</td><td>Ratio proves optimal by exchange; Hand-Trace: 250 &lt; 280 &lt; 292</td></tr>
+          <tr><td>2.2</td><td>Hybrid Cargo</td><td>Subset+Rescan V1 vs Prefix+Binary Search V2</td><td>O(m log m + 2^k log m)</td><td>5,467.76x fewer scan ops at k=20, m=10^5; heuristic fallback at k=35</td></tr>
+          <tr><td>2.3</td><td>0/1 Stress Test</td><td>Ratio Greedy vs Exhaustive 2^n vs DP O(nW)</td><td>&Theta;(nW) pseudo-poly</td><td>Greedy misses exact optimum on 47.5% of 200 trials (max gap 10.89%)</td></tr>
+          <tr><td>2.4</td><td>Dual-Drone Squadron</td><td>Seq Greedy vs Exact 3^n vs W1+W2 UB</td><td>O(3^n) exact</td><td>Failing instance 30 &lt; 33 &lt;= 36.5; 23/25 trials greedy suboptimal</td></tr>
+          <tr><td>3.1</td><td>Battery Hanoi</td><td>Recursive Stack Re-indexing</td><td>&Theta;(2^n)</td><td>2^n - 1 moves; n=20 = 546.13 days @ 45s/move; limit n &le; 8</td></tr>
+          <tr><td>3.2</td><td>Mechanical Wear</td><td>Cumulative Cost C(n) by Weight Index</td><td>2^(n+1) - n - 2</td><td>Induction + closed form verified 1..10; Modules 1 &amp; 2 tie at 2^(n-1)</td></tr>
+          <tr><td>3.3</td><td>Waypoint Hops</td><td>Naive Recursion vs Iterative DP</td><td>&Theta;(n), O(1) space</td><td>n=6 builds 15 calls; n=40 DP 0.0084ms vs Naive 204.7M calls (12.52s)</td></tr>
+          <tr><td>3.4</td><td>Min-Max Sensors</td><td>Sequential (2n-2) vs Tournament D&amp;C (1.5n-2)</td><td>&Theta;(n) (25% smaller c)</td><td>Same &Theta;(n) order; saves 512 comparisons at n=1024</td></tr>
+          <tr><td>4.1</td><td>F1–F9 Audit</td><td>Summation, Master Theorem &amp; Termination Check</td><td>See Table 4.1</td><td>F4 (Case 2) &amp; F6 (Case 3) fit MT; F5 &amp; F8 violate MT</td></tr>
+          <tr><td>4.2</td><td>Defect Repair</td><td>Patch Infinite Loops in F7, F8 &amp; Harden F5</td><td>F7: n log n | F8: &phi;^n</td><td>Fixes integer truncation 1//2=0 (F7) &amp; missing n&le;0 base (F8)</td></tr>
+          <tr><td>4.3</td><td>Slowest Collapse</td><td>F5 &Theta;(2^n) -&gt; &Theta;(1); F8 &Theta;(&phi;^n) -&gt; O(n) / O(log n)</td><td>&Theta;(1) &amp; &Theta;(log n)</td><td>F5(40) ~54.21h extrapolated -&gt; 0.0019ms; F8(40) 20.56s -&gt; 0.0078ms</td></tr>
+        </tbody>
+      </table>
+    </section>
+    
+    
+    <section class="page-break" id="sec-case1">
+      <h2 class="section-title">Case 1: Telemetry &amp; Flight Log Pipeline</h2>
+
+      <h3 class="task-title">Task 1.1 — Prioritize Delivery Orders (Ratio Descending)</h3>
+      <p>
+        Delivery manifests carry <code>ratio = priority / distance</code> ordered strictly from highest to lowest.
+        We compare Insertion Sort, Selection Sort, Merge Sort, Quick Sort with Median-of-Three pivot, and our
+        shift-budgeted Adaptive Hybrid algorithm.
+      </p>
+
+      <div>
+        <h4>Exact Comparison Counts (Small Inputs N = 5 and N = 10)</h4>
+        <table>
+          <thead>
+            <tr><th class="num">N</th><th>Algorithm</th><th class="num">Sorted Desc</th><th class="num">Random</th><th class="num">Reversed</th></tr>
+          </thead>
+          <tbody><tr><td class='num'>5</td><td><code>insertion_sort</code></td><td class='num'>4</td><td class='num'>9</td><td class='num'>10</td></tr><tr><td class='num'>5</td><td><code>selection_sort</code></td><td class='num'>10</td><td class='num'>10</td><td class='num'>10</td></tr><tr><td class='num'>5</td><td><code>merge_sort</code></td><td class='num'>5</td><td class='num'>8</td><td class='num'>7</td></tr><tr><td class='num'>5</td><td><code>quick_sort_median3</code></td><td class='num'>9</td><td class='num'>10</td><td class='num'>9</td></tr><tr><td class='num'>5</td><td><code>adaptive_hybrid_sort</code></td><td class='num'>4</td><td class='num'>13</td><td class='num'>14</td></tr><tr><td class='num'>10</td><td><code>insertion_sort</code></td><td class='num'>9</td><td class='num'>29</td><td class='num'>45</td></tr><tr><td class='num'>10</td><td><code>selection_sort</code></td><td class='num'>45</td><td class='num'>45</td><td class='num'>45</td></tr><tr><td class='num'>10</td><td><code>merge_sort</code></td><td class='num'>15</td><td class='num'>23</td><td class='num'>19</td></tr><tr><td class='num'>10</td><td><code>quick_sort_median3</code></td><td class='num'>28</td><td class='num'>27</td><td class='num'>29</td></tr><tr><td class='num'>10</td><td><code>adaptive_hybrid_sort</code></td><td class='num'>9</td><td class='num'>38</td><td class='num'>54</td></tr></tbody>
+        </table>
+      </div>
+
+      <div>
+        <h4>Measured Small-Input Operations (N = 20 Sample Across 4 Distributions)</h4>
+        <table>
+          <thead>
+            <tr><th class="nowrap">Dist.</th><th>Algorithm</th><th class="num">Comps</th><th class="num">Swaps</th><th class="num">Shifts</th><th class="num">ms</th></tr>
+          </thead>
+          <tbody><tr><td>random</td><td><code>insertion_sort</code></td><td class='num'>125</td><td class='num'>0</td><td class='num'>108</td><td class='num'>0.0171</td></tr><tr><td>random</td><td><code>selection_sort</code></td><td class='num'>190</td><td class='num'>16</td><td class='num'>0</td><td class='num'>0.0217</td></tr><tr><td>random</td><td><code>merge_sort</code></td><td class='num'>66</td><td class='num'>0</td><td class='num'>88</td><td class='num'>0.0227</td></tr><tr><td>random</td><td><code>quick_sort_median3</code></td><td class='num'>73</td><td class='num'>37</td><td class='num'>0</td><td class='num'>0.0122</td></tr><tr><td>random</td><td><code>adaptive_hybrid_sort</code></td><td class='num'>106</td><td class='num'>0</td><td class='num'>73</td><td class='num'>0.0168</td></tr><tr><td>sorted_desc</td><td><code>insertion_sort</code></td><td class='num'>19</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0.0034</td></tr><tr><td>sorted_desc</td><td><code>selection_sort</code></td><td class='num'>190</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0.0206</td></tr><tr><td>sorted_desc</td><td><code>merge_sort</code></td><td class='num'>40</td><td class='num'>0</td><td class='num'>88</td><td class='num'>0.0189</td></tr><tr><td>sorted_desc</td><td><code>quick_sort_median3</code></td><td class='num'>75</td><td class='num'>14</td><td class='num'>0</td><td class='num'>0.0102</td></tr><tr><td>sorted_desc</td><td><code>adaptive_hybrid_sort</code></td><td class='num'>19</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0.0025</td></tr><tr><td>reversed_asc</td><td><code>insertion_sort</code></td><td class='num'>190</td><td class='num'>0</td><td class='num'>190</td><td class='num'>0.0251</td></tr><tr><td>reversed_asc</td><td><code>selection_sort</code></td><td class='num'>190</td><td class='num'>10</td><td class='num'>0</td><td class='num'>0.0209</td></tr><tr><td>reversed_asc</td><td><code>merge_sort</code></td><td class='num'>48</td><td class='num'>0</td><td class='num'>88</td><td class='num'>0.0206</td></tr><tr><td>reversed_asc</td><td><code>quick_sort_median3</code></td><td class='num'>78</td><td class='num'>36</td><td class='num'>0</td><td class='num'>0.0125</td></tr><tr><td>reversed_asc</td><td><code>adaptive_hybrid_sort</code></td><td class='num'>119</td><td class='num'>0</td><td class='num'>110</td><td class='num'>0.0187</td></tr><tr><td>nearly_sorted</td><td><code>insertion_sort</code></td><td class='num'>20</td><td class='num'>0</td><td class='num'>1</td><td class='num'>0.0037</td></tr><tr><td>nearly_sorted</td><td><code>selection_sort</code></td><td class='num'>190</td><td class='num'>1</td><td class='num'>0</td><td class='num'>0.0205</td></tr><tr><td>nearly_sorted</td><td><code>merge_sort</code></td><td class='num'>41</td><td class='num'>0</td><td class='num'>88</td><td class='num'>0.0197</td></tr><tr><td>nearly_sorted</td><td><code>quick_sort_median3</code></td><td class='num'>75</td><td class='num'>15</td><td class='num'>0</td><td class='num'>0.0099</td></tr><tr><td>nearly_sorted</td><td><code>adaptive_hybrid_sort</code></td><td class='num'>39</td><td class='num'>0</td><td class='num'>1</td><td class='num'>0.0060</td></tr></tbody>
+        </table>
+      </div>
+
+      <div>
+        <h4>Hardware Time Projections @ N = 10^6, 10^8 ops/sec &amp; Asymptotic Complexities</h4>
+        <table>
+          <thead><tr><th>Algorithm &amp; Case</th><th>Asymptotic Best / Avg / Worst</th><th class="num">Est. Key Ops</th><th class="num">Projected Time</th></tr></thead>
+          <tbody>
+            <tr><td>Insertion Best (&Theta;(N))</td><td>&Theta;(N) / &Theta;(N²) / &Theta;(N²)</td><td class="num">999,999</td><td class="num">0.0100 s</td></tr>
+            <tr><td>Insertion Average (N²/4)</td><td>&Theta;(N) / &Theta;(N²) / &Theta;(N²)</td><td class="num">249,999,750,000</td><td class="num">2,500.00 s</td></tr>
+            <tr class="warn-row"><td>Insertion Worst / Selection / QS Worst</td><td>Selection All: &Theta;(N²); QS Worst: &Theta;(N²)</td><td class="num">499,999,500,000</td><td class="num">4,999.99 s (~83.3m)</td></tr>
+            <tr class="highlight-row"><td>Merge Sort All Cases (&Theta;(N log N))</td><td>&Theta;(N log N) / &Theta;(N log N) / &Theta;(N log N)</td><td class="num">19,931,569</td><td class="num">0.1993 s</td></tr>
+            <tr><td>Quick Sort Avg (1.39 N log₂ N)</td><td>&Theta;(N log N) / &Theta;(N log N) / &Theta;(N²)</td><td class="num">27,704,880</td><td class="num">0.2770 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="proof-box">
+        <strong>Two-Hub Split Merge Recurrence Proof:</strong> Two regional hubs sort halves of size <em>N/2</em> and merge linearly:
+        <div class="math-line">T(N) = 2T(N/2) + cN, &nbsp; T(1) = &Theta;(1)</div>
+        <ul>
+          <li><strong>Master Theorem:</strong> <em>a = 2, b = 2 &rArr; N<sup>log<sub>2</sub> 2</sup> = N</em>. Since <em>f(N) = cN = &Theta;(N)</em>, <strong>Case 2</strong> applies directly: <strong>T(N) = &Theta;(N log N)</strong>.</li>
+          <li><strong>Backward Substitution (<em>N = 2<sup>k</sup></em>):</strong> Expanding <em>i</em> levels gives <em>T(N) = 2<sup>i</sup>T(N/2<sup>i</sup>) + i&middot;cN</em>. At <em>i = log<sub>2</sub> N</em> we hit <em>T(1)</em>: <strong>T(N) = N&middot;T(1) + cN log<sub>2</sub> N = &Theta;(N log N)</strong>. Measured at <em>N = 1000</em>: left 3,873 + right 3,864 + merge 997 comparisons (2.21 ms).</li>
+        </ul>
+      </div>
+
+      <h4>Adaptive Hybrid Sort (With Shift Budget)</h4>
+      <pre class="code-block">def adaptive_hybrid_sort(items):
+  inversions = count_adjacent_inversions(items)              # O(N) single pass
+  if inversions == 0: return items                            # Exact best case: N - 1 comps
+  if inversions <= max(2, len(items) // 10):
+    if insertion_with_shift_budget(items, budget=N*max(4, bit_length(N))):
+      return items                                            # O(N + inv) nearly-sorted fast path
+  return merge_sort_with_insertion_cutoff(items, cutoff=16)   # Guaranteed O(N log N) worst case</pre>
+      <p>
+        Counting adjacent inversions alone is easy to trick: two reversed sorted halves glued together have only <code>1</code> adjacent inversion but require <em>(N/2)²</em> shifts. The shift budget switches to Merge Sort when swaps grow too large, keeping worst-case time at <strong>&Theta;(N log N)</strong>.
+      </p>
+      
+    <figure class="chart-card">
+      <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 1.1: Nearly-Sorted Input Sweep (n = 100)">
+<defs>
+<linearGradient id="fig1_1-grad-0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D97706" stop-opacity="0.16"/><stop offset="100%" stop-color="#D97706" stop-opacity="0.01"/></linearGradient>
+<linearGradient id="fig1_1-grad-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284C7" stop-opacity="0.16"/><stop offset="100%" stop-color="#0284C7" stop-opacity="0.01"/></linearGradient>
+<linearGradient id="fig1_1-grad-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="0.16"/><stop offset="100%" stop-color="#059669" stop-opacity="0.01"/></linearGradient>
+</defs>
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 1.1: Nearly-Sorted Input Sweep (n = 100)</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">Adaptive Hybrid matches Insertion at low k and switches to Merge when unsorted</text>
+<circle cx="22.0" cy="49" r="4" fill="#D97706"/><text x="30.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">Insertion</text>
+<circle cx="102.0" cy="49" r="4" fill="#0284C7"/><text x="110.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">Merge</text>
+<circle cx="158.0" cy="49" r="4" fill="#059669"/><text x="166.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">Adaptive</text>
+<line x1="68" y1="222.0" x2="636" y2="222.0" stroke="#94A3B8" stroke-width="1"/>
+<text x="60" y="225.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="68" y1="182.5" x2="636" y2="182.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="185.5" text-anchor="end" font-size="9.5" fill="#475569">562.24</text>
+<line x1="68" y1="143.0" x2="636" y2="143.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="146.0" text-anchor="end" font-size="9.5" fill="#475569">1.1k</text>
+<line x1="68" y1="103.5" x2="636" y2="103.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="106.5" text-anchor="end" font-size="9.5" fill="#475569">1.7k</text>
+<line x1="68" y1="64.0" x2="636" y2="64.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">2.2k</text>
+<line x1="68.0" y1="222" x2="68.0" y2="226" stroke="#94A3B8"/>
+<text x="68.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=0</text>
+<line x1="181.6" y1="222" x2="181.6" y2="226" stroke="#94A3B8"/>
+<text x="181.6" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=2</text>
+<line x1="295.2" y1="222" x2="295.2" y2="226" stroke="#94A3B8"/>
+<text x="295.2" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=5</text>
+<line x1="408.8" y1="222" x2="408.8" y2="226" stroke="#94A3B8"/>
+<text x="408.8" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=10</text>
+<line x1="522.4" y1="222" x2="522.4" y2="226" stroke="#94A3B8"/>
+<text x="522.4" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=25</text>
+<line x1="636.0" y1="222" x2="636.0" y2="226" stroke="#94A3B8"/>
+<text x="636.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=50</text>
+<path d="M68.0,215.0 L181.6,201.8 L295.2,197.1 L408.8,174.4 L522.4,117.9 L636.0,80.9 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig1_1-grad-0)"/>
+<path d="M68.0,215.0 L181.6,201.8 L295.2,197.1 L408.8,174.4 L522.4,117.9 L636.0,80.9" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="215.0" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=0): 99 Comparisons</title></circle>
+<circle cx="181.6" cy="201.8" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=2): 287 Comparisons</title></circle>
+<circle cx="295.2" cy="197.1" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=5): 354 Comparisons</title></circle>
+<circle cx="408.8" cy="174.4" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=10): 677 Comparisons</title></circle>
+<circle cx="522.4" cy="117.9" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=25): 1.5k Comparisons</title></circle>
+<circle cx="636.0" cy="80.9" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=50): 2.0k Comparisons</title></circle>
+<path d="M68.0,199.8 L181.6,193.4 L295.2,190.5 L408.8,189.5 L522.4,185.3 L636.0,184.9 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig1_1-grad-1)"/>
+<path d="M68.0,199.8 L181.6,193.4 L295.2,190.5 L408.8,189.5 L522.4,185.3 L636.0,184.9" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="199.8" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=0): 316 Comparisons</title></circle>
+<circle cx="181.6" cy="193.4" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=2): 407 Comparisons</title></circle>
+<circle cx="295.2" cy="190.5" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=5): 448 Comparisons</title></circle>
+<circle cx="408.8" cy="189.5" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=10): 463 Comparisons</title></circle>
+<circle cx="522.4" cy="185.3" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=25): 522 Comparisons</title></circle>
+<circle cx="636.0" cy="184.9" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=50): 528 Comparisons</title></circle>
+<path d="M68.0,215.0 L181.6,194.9 L295.2,190.2 L408.8,185.0 L522.4,176.3 L636.0,173.1" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="68.0" cy="215.0" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=0): 99 Comparisons</title></circle>
+<circle cx="181.6" cy="194.9" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=2): 386 Comparisons</title></circle>
+<circle cx="295.2" cy="190.2" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=5): 453 Comparisons</title></circle>
+<circle cx="408.8" cy="185.0" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=10): 526 Comparisons</title></circle>
+<circle cx="522.4" cy="176.3" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=25): 650 Comparisons</title></circle>
+<circle cx="636.0" cy="173.1" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=50): 696 Comparisons</title></circle>
+<text x="74" y="75" font-size="9" font-weight="700" fill="#64748B">COMPARISONS</text>
+<text x="352.0" y="257" text-anchor="middle" font-size="9" font-weight="600" fill="#64748B">Displaced Elements (k)</text>
+</svg></div>
+      <figcaption>Comparisons on N=100 lists as out-of-place count k grows (Task 1.1).</figcaption>
+    </figure>
+    
+
+      <h3 class="task-title">Task 1.2 — Detect Duplicate Telemetry Packets</h3>
+      <div class="grid-2">
+        <pre class="code-block"># Method A: Brute-Force Pairwise
+def detect_duplicates_bruteforce(packets):
+  dups = set()
+  for i in range(len(packets) - 1):
+    for j in range(i + 1, len(packets)):
+      if packets[i].id == packets[j].id:
+        dups.add(packets[i].id)
+  return sorted(dups)</pre>
+        <pre class="code-block"># Method B: Sort-Then-Scan
+def detect_duplicates_sort_scan(packets):
+  ids = merge_sort([p.id for p in packets])
+  dups = []
+  for i in range(len(ids) - 1):
+    if ids[i] == ids[i + 1]:
+      if not dups or dups[-1] != ids[i]:
+        dups.append(ids[i])
+  return dups</pre>
+      </div>
+      <div class="proof-box">
+        <strong>Worst-Case Brute-Force Summation:</strong> Every distinct pair <code>(i, j)</code> with <code>0 &le; i &lt; j &le; N - 1</code> is checked once:
+        <div class="math-line">C(N) = &sum;<sub>i=0..N-2</sub> (N &minus; 1 &minus; i) = (N &minus; 1) + (N &minus; 2) + &hellip; + 1 = <span class="frac"><span>N(N &minus; 1)</span><span>2</span></span> &isin; &Theta;(N<sup>2</sup>)</div>
+        Sort-then-Scan drops asymptotic cost to <strong>&Theta;(N log N)</strong>. In our test runs, comparisons cross at <strong>N0 = 8</strong> and runtime crosses at <strong>N0 = 48</strong>. Below <em>N = 48</em>, Brute-Force is faster because it avoids extra array copies and recursion overhead.
+      </div>
+      <table>
+        <thead><tr><th class="num">N</th><th class="num">Brute-Force Comps</th><th class="num">Sort+Scan Comps</th><th class="num">Brute-Force (ms)</th><th class="num">Sort+Scan (ms)</th><th>Faster Winner</th></tr></thead>
+        <tbody><tr class=''><td class='num'>4</td><td class='num'>6</td><td class='num'>8</td><td class='num'>0.0009</td><td class='num'>0.0025</td><td>Brute-Force</td></tr><tr class=''><td class='num'>8</td><td class='num'>28</td><td class='num'>23</td><td class='num'>0.0022</td><td class='num'>0.0055</td><td>Brute-Force</td></tr><tr class=''><td class='num'>16</td><td class='num'>120</td><td class='num'>61</td><td class='num'>0.0071</td><td class='num'>0.0122</td><td>Brute-Force</td></tr><tr class=''><td class='num'>32</td><td class='num'>496</td><td class='num'>150</td><td class='num'>0.0273</td><td class='num'>0.0275</td><td>Brute-Force</td></tr><tr class='highlight-row'><td class='num'>48</td><td class='num'>1,128</td><td class='num'>256</td><td class='num'>0.0592</td><td class='num'>0.0441</td><td>Sort+Scan</td></tr><tr class=''><td class='num'>64</td><td class='num'>2,016</td><td class='num'>370</td><td class='num'>0.1047</td><td class='num'>0.0623</td><td>Sort+Scan</td></tr><tr class=''><td class='num'>128</td><td class='num'>8,128</td><td class='num'>860</td><td class='num'>0.3781</td><td class='num'>0.1304</td><td>Sort+Scan</td></tr><tr class=''><td class='num'>256</td><td class='num'>32,640</td><td class='num'>1,986</td><td class='num'>1.5513</td><td class='num'>0.3106</td><td>Sort+Scan</td></tr><tr class=''><td class='num'>512</td><td class='num'>130,816</td><td class='num'>4,479</td><td class='num'>7.4308</td><td class='num'>0.7252</td><td>Sort+Scan</td></tr><tr class=''><td class='num'>1024</td><td class='num'>523,776</td><td class='num'>9,966</td><td class='num'>28.4898</td><td class='num'>1.5337</td><td>Sort+Scan</td></tr></tbody>
+      </table>
+      
+    <figure class="chart-card">
+      <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 1.2: Duplicate Check Crossover (N0 = 48)">
+<defs>
+<linearGradient id="fig1_2-grad-0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E11D48" stop-opacity="0.16"/><stop offset="100%" stop-color="#E11D48" stop-opacity="0.01"/></linearGradient>
+<linearGradient id="fig1_2-grad-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284C7" stop-opacity="0.16"/><stop offset="100%" stop-color="#0284C7" stop-opacity="0.01"/></linearGradient>
+</defs>
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 1.2: Duplicate Check Crossover (N0 = 48)</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">Brute-Force is faster below N0 = 48; Sort+Scan wins from N &gt;= 48</text>
+<circle cx="22.0" cy="49" r="4" fill="#E11D48"/><text x="30.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">Brute Force O(N^2)</text>
+<circle cx="156.0" cy="49" r="4" fill="#0284C7"/><text x="164.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">Sort + Scan O(N log N)</text>
+<line x1="68" y1="222.0" x2="636" y2="222.0" stroke="#94A3B8" stroke-width="1"/>
+<text x="60" y="225.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="68" y1="182.5" x2="636" y2="182.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="185.5" text-anchor="end" font-size="9.5" fill="#475569">17.96</text>
+<line x1="68" y1="143.0" x2="636" y2="143.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="146.0" text-anchor="end" font-size="9.5" fill="#475569">35.92</text>
+<line x1="68" y1="103.5" x2="636" y2="103.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="106.5" text-anchor="end" font-size="9.5" fill="#475569">53.88</text>
+<line x1="68" y1="64.0" x2="636" y2="64.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">71.84</text>
+<line x1="68.0" y1="222" x2="68.0" y2="226" stroke="#94A3B8"/>
+<text x="68.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">4</text>
+<line x1="103.5" y1="222" x2="103.5" y2="226" stroke="#94A3B8"/>
+<line x1="139.0" y1="222" x2="139.0" y2="226" stroke="#94A3B8"/>
+<text x="139.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">12</text>
+<line x1="174.5" y1="222" x2="174.5" y2="226" stroke="#94A3B8"/>
+<line x1="210.0" y1="222" x2="210.0" y2="226" stroke="#94A3B8"/>
+<text x="210.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">24</text>
+<line x1="245.5" y1="222" x2="245.5" y2="226" stroke="#94A3B8"/>
+<line x1="281.0" y1="222" x2="281.0" y2="226" stroke="#94A3B8"/>
+<text x="281.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">48</text>
+<line x1="316.5" y1="222" x2="316.5" y2="226" stroke="#94A3B8"/>
+<line x1="352.0" y1="222" x2="352.0" y2="226" stroke="#94A3B8"/>
+<text x="352.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">96</text>
+<line x1="387.5" y1="222" x2="387.5" y2="226" stroke="#94A3B8"/>
+<line x1="423.0" y1="222" x2="423.0" y2="226" stroke="#94A3B8"/>
+<text x="423.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">192</text>
+<line x1="458.5" y1="222" x2="458.5" y2="226" stroke="#94A3B8"/>
+<line x1="494.0" y1="222" x2="494.0" y2="226" stroke="#94A3B8"/>
+<text x="494.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">384</text>
+<line x1="529.5" y1="222" x2="529.5" y2="226" stroke="#94A3B8"/>
+<line x1="565.0" y1="222" x2="565.0" y2="226" stroke="#94A3B8"/>
+<text x="565.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">768</text>
+<line x1="600.5" y1="222" x2="600.5" y2="226" stroke="#94A3B8"/>
+<line x1="636.0" y1="222" x2="636.0" y2="226" stroke="#94A3B8"/>
+<text x="636.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">1536</text>
+<line x1="281.0" y1="64" x2="281.0" y2="222" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 3"/>
+<rect x="239.0" y="66" width="84.0" height="17" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+<text x="281.0" y="77.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">N0 = 48</text>
+<path d="M68.0,222.0 L103.5,222.0 L139.0,222.0 L174.5,222.0 L210.0,222.0 L245.5,221.9 L281.0,221.9 L316.5,221.8 L352.0,221.5 L387.5,221.2 L423.0,220.1 L458.5,218.6 L494.0,213.2 L529.5,205.7 L565.0,186.2 L600.5,159.3 L636.0,80.9 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig1_2-grad-0)"/>
+<path d="M68.0,222.0 L103.5,222.0 L139.0,222.0 L174.5,222.0 L210.0,222.0 L245.5,221.9 L281.0,221.9 L316.5,221.8 L352.0,221.5 L387.5,221.2 L423.0,220.1 L458.5,218.6 L494.0,213.2 L529.5,205.7 L565.0,186.2 L600.5,159.3 L636.0,80.9" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="222.0" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=4): 0.001 Runtime (ms)</title></circle>
+<circle cx="103.5" cy="222.0" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=8): 0.002 Runtime (ms)</title></circle>
+<circle cx="139.0" cy="222.0" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=12): 0.004 Runtime (ms)</title></circle>
+<circle cx="174.5" cy="222.0" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=16): 0.007 Runtime (ms)</title></circle>
+<circle cx="210.0" cy="222.0" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=24): 0.016 Runtime (ms)</title></circle>
+<circle cx="245.5" cy="221.9" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=32): 0.027 Runtime (ms)</title></circle>
+<circle cx="281.0" cy="221.9" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=48): 0.059 Runtime (ms)</title></circle>
+<circle cx="316.5" cy="221.8" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=64): 0.105 Runtime (ms)</title></circle>
+<circle cx="352.0" cy="221.5" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=96): 0.231 Runtime (ms)</title></circle>
+<circle cx="387.5" cy="221.2" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=128): 0.378 Runtime (ms)</title></circle>
+<circle cx="423.0" cy="220.1" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=192): 0.882 Runtime (ms)</title></circle>
+<circle cx="458.5" cy="218.6" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=256): 1.55 Runtime (ms)</title></circle>
+<circle cx="494.0" cy="213.2" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=384): 3.99 Runtime (ms)</title></circle>
+<circle cx="529.5" cy="205.7" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=512): 7.43 Runtime (ms)</title></circle>
+<circle cx="565.0" cy="186.2" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=768): 16.27 Runtime (ms)</title></circle>
+<circle cx="600.5" cy="159.3" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=1024): 28.49 Runtime (ms)</title></circle>
+<circle cx="636.0" cy="80.9" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Brute Force O(N^2) (Packet Batch Size (N)=1536): 64.14 Runtime (ms)</title></circle>
+<path d="M68.0,222.0 L103.5,222.0 L139.0,222.0 L174.5,222.0 L210.0,222.0 L245.5,221.9 L281.0,221.9 L316.5,221.9 L352.0,221.8 L387.5,221.7 L423.0,221.5 L458.5,221.3 L494.0,220.8 L529.5,220.4 L565.0,219.4 L600.5,218.6 L636.0,216.5 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig1_2-grad-1)"/>
+<path d="M68.0,222.0 L103.5,222.0 L139.0,222.0 L174.5,222.0 L210.0,222.0 L245.5,221.9 L281.0,221.9 L316.5,221.9 L352.0,221.8 L387.5,221.7 L423.0,221.5 L458.5,221.3 L494.0,220.8 L529.5,220.4 L565.0,219.4 L600.5,218.6 L636.0,216.5" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="222.0" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=4): 0.002 Runtime (ms)</title></circle>
+<circle cx="103.5" cy="222.0" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=8): 0.005 Runtime (ms)</title></circle>
+<circle cx="139.0" cy="222.0" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=12): 0.009 Runtime (ms)</title></circle>
+<circle cx="174.5" cy="222.0" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=16): 0.012 Runtime (ms)</title></circle>
+<circle cx="210.0" cy="222.0" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=24): 0.02 Runtime (ms)</title></circle>
+<circle cx="245.5" cy="221.9" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=32): 0.028 Runtime (ms)</title></circle>
+<circle cx="281.0" cy="221.9" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=48): 0.044 Runtime (ms)</title></circle>
+<circle cx="316.5" cy="221.9" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=64): 0.062 Runtime (ms)</title></circle>
+<circle cx="352.0" cy="221.8" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=96): 0.101 Runtime (ms)</title></circle>
+<circle cx="387.5" cy="221.7" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=128): 0.13 Runtime (ms)</title></circle>
+<circle cx="423.0" cy="221.5" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=192): 0.214 Runtime (ms)</title></circle>
+<circle cx="458.5" cy="221.3" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=256): 0.311 Runtime (ms)</title></circle>
+<circle cx="494.0" cy="220.8" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=384): 0.526 Runtime (ms)</title></circle>
+<circle cx="529.5" cy="220.4" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=512): 0.725 Runtime (ms)</title></circle>
+<circle cx="565.0" cy="219.4" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=768): 1.19 Runtime (ms)</title></circle>
+<circle cx="600.5" cy="218.6" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=1024): 1.53 Runtime (ms)</title></circle>
+<circle cx="636.0" cy="216.5" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Scan O(N log N) (Packet Batch Size (N)=1536): 2.50 Runtime (ms)</title></circle>
+<text x="74" y="75" font-size="9" font-weight="700" fill="#64748B">RUNTIME (MS)</text>
+<text x="352.0" y="257" text-anchor="middle" font-size="9" font-weight="600" fill="#64748B">Packet Batch Size (N)</text>
+</svg></div>
+      <figcaption>Measured runtime crossover at N0 = 48 packets (Task 1.2).</figcaption>
+    </figure>
+    
+
+      <h3 class="task-title">Task 1.3 — Query No-Fly Zone (NFZ) Coordinates</h3>
+      <div class="callout-warn">
+        <strong>Counting Convention (Base Case Included):</strong> Every call to <code>binary_search_recursive(...)</code> increments <code>calls += 1</code> on entry, including the failed base call (<code>low &gt; high</code> returning <code>-1</code>). At <em>N = 10<sup>6</sup></em>: <strong>21 calls</strong> (with <code>-1</code> call: &lfloor;log<sub>2</sub> N&rfloor; + 2) vs <strong>20 calls</strong> (without: &lfloor;log<sub>2</sub> N&rfloor; + 1).
+      </div>
+      <div class="proof-box">
+        <strong>Recurrence &amp; Break-Even Query Count Q* (at <em>N = 10<sup>6</sup></em>, &lceil;log<sub>2</sub> N&rceil; = 20):</strong>
+        <ul>
+          <li><strong>Master Theorem (Case 2):</strong> <em>T(N) = T(N/2) + c &rArr; a = 1, b = 2, N<sup>log<sub>2</sub> 1</sup> = 1, f(N) = &Theta;(1) &rArr; &Theta;(log N)</em>. Backward substitution unrolls <em>k = log<sub>2</sub> N</em> levels to <em>c&middot;log<sub>2</sub> N + T(1) = &Theta;(log N)</em>.</li>
+          <li><strong>Measured N = 10<sup>6</sup> Single Miss:</strong> Linear Scan = 1,000,000 comps (51.37 ms) vs Recursive Binary = 20 comps, 21 calls (0.0115 ms).</li>
+          <li><strong>Break-Even Solving:</strong> Unsorted linear scan costs <em>q&middot;(N/2)</em> avg (or <em>q&middot;N</em> worst) vs sorting once + <em>q</em> binary queries: <em>N log<sub>2</sub> N + q log<sub>2</sub> N</em>. Solving <em>q(N/2 &minus; log<sub>2</sub> N) &gt; N log<sub>2</sub> N</em> gives <strong>q* &ge; 40 (avg)</strong> and <strong>q* &ge; 20 (worst)</strong>.</li>
+        </ul>
+      </div>
+      <table>
+        <thead><tr><th class="num">Queries Q (N=50k)</th><th class="num">Linear Comps</th><th class="num">Sort+Bin Comps</th><th class="num">Linear (ms)</th><th class="num">Sort+Bin (ms)</th><th>Time Winner</th></tr></thead>
+        <tbody><tr class=''><td class='num'>1</td><td class='num'>18,704</td><td class='num'>718,349</td><td class='num'>1.05</td><td class='num'>99.00</td><td>Linear</td></tr><tr class=''><td class='num'>10</td><td class='num'>218,015</td><td class='num'>718,481</td><td class='num'>12.49</td><td class='num'>99.02</td><td>Linear</td></tr><tr class=''><td class='num'>20</td><td class='num'>444,263</td><td class='num'>718,638</td><td class='num'>26.52</td><td class='num'>99.04</td><td>Linear</td></tr><tr class=''><td class='num'>32</td><td class='num'>714,272</td><td class='num'>718,810</td><td class='num'>40.82</td><td class='num'>99.06</td><td>Linear</td></tr><tr class=''><td class='num'>40</td><td class='num'>1,046,518</td><td class='num'>718,930</td><td class='num'>59.50</td><td class='num'>99.08</td><td>Linear</td></tr><tr class=''><td class='num'>60</td><td class='num'>1,585,919</td><td class='num'>719,203</td><td class='num'>91.08</td><td class='num'>99.11</td><td>Linear</td></tr><tr class='highlight-row'><td class='num'>100</td><td class='num'>2,430,414</td><td class='num'>719,805</td><td class='num'>139.06</td><td class='num'>99.18</td><td>Sort + Binary</td></tr><tr class='highlight-row'><td class='num'>150</td><td class='num'>4,081,405</td><td class='num'>720,550</td><td class='num'>235.72</td><td class='num'>99.27</td><td>Sort + Binary</td></tr></tbody>
+      </table>
+      
+    <figure class="chart-card">
+      <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 1.3: Search Query Break-Even (Unsorted N = 50,000)">
+<defs>
+<linearGradient id="fig1_3-grad-0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E11D48" stop-opacity="0.16"/><stop offset="100%" stop-color="#E11D48" stop-opacity="0.01"/></linearGradient>
+<linearGradient id="fig1_3-grad-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284C7" stop-opacity="0.16"/><stop offset="100%" stop-color="#0284C7" stop-opacity="0.01"/></linearGradient>
+</defs>
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 1.3: Search Query Break-Even (Unsorted N = 50,000)</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">Sorting once + Q Binary Searches beats Q Linear Scans near Q = 70-100</text>
+<circle cx="22.0" cy="49" r="4" fill="#E11D48"/><text x="30.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">Q Linear Scans</text>
+<circle cx="132.0" cy="49" r="4" fill="#0284C7"/><text x="140.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">Sort + Q Binary</text>
+<line x1="68" y1="222.0" x2="636" y2="222.0" stroke="#94A3B8" stroke-width="1"/>
+<text x="60" y="225.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="68" y1="182.5" x2="636" y2="182.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="185.5" text-anchor="end" font-size="9.5" fill="#475569">66.00</text>
+<line x1="68" y1="143.0" x2="636" y2="143.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="146.0" text-anchor="end" font-size="9.5" fill="#475569">132.00</text>
+<line x1="68" y1="103.5" x2="636" y2="103.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="106.5" text-anchor="end" font-size="9.5" fill="#475569">198.00</text>
+<line x1="68" y1="64.0" x2="636" y2="64.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">264.01</text>
+<line x1="68.0" y1="222" x2="68.0" y2="226" stroke="#94A3B8"/>
+<text x="68.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">1</text>
+<line x1="149.1" y1="222" x2="149.1" y2="226" stroke="#94A3B8"/>
+<text x="149.1" y="244" text-anchor="middle" font-size="9.5" fill="#334155">10</text>
+<line x1="230.3" y1="222" x2="230.3" y2="226" stroke="#94A3B8"/>
+<text x="230.3" y="244" text-anchor="middle" font-size="9.5" fill="#334155">20</text>
+<line x1="311.4" y1="222" x2="311.4" y2="226" stroke="#94A3B8"/>
+<text x="311.4" y="244" text-anchor="middle" font-size="9.5" fill="#334155">32</text>
+<line x1="392.6" y1="222" x2="392.6" y2="226" stroke="#94A3B8"/>
+<text x="392.6" y="244" text-anchor="middle" font-size="9.5" fill="#334155">40</text>
+<line x1="473.7" y1="222" x2="473.7" y2="226" stroke="#94A3B8"/>
+<text x="473.7" y="244" text-anchor="middle" font-size="9.5" fill="#334155">60</text>
+<line x1="554.9" y1="222" x2="554.9" y2="226" stroke="#94A3B8"/>
+<text x="554.9" y="244" text-anchor="middle" font-size="9.5" fill="#334155">100</text>
+<line x1="636.0" y1="222" x2="636.0" y2="226" stroke="#94A3B8"/>
+<text x="636.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">150</text>
+<line x1="554.9" y1="64" x2="554.9" y2="222" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 3"/>
+<rect x="473.9" y="66" width="162.0" height="17" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+<text x="554.9" y="77.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">Sort+Bin Wins (Q&gt;=100)</text>
+<path d="M68.0,221.4 L149.1,214.5 L230.3,206.1 L311.4,197.6 L392.6,186.4 L473.7,167.5 L554.9,138.8 L636.0,80.9 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig1_3-grad-0)"/>
+<path d="M68.0,221.4 L149.1,214.5 L230.3,206.1 L311.4,197.6 L392.6,186.4 L473.7,167.5 L554.9,138.8 L636.0,80.9" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="221.4" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Q Linear Scans (Number of Queries (Q)=1): 1.05 Total Runtime (ms)</title></circle>
+<circle cx="149.1" cy="214.5" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Q Linear Scans (Number of Queries (Q)=10): 12.49 Total Runtime (ms)</title></circle>
+<circle cx="230.3" cy="206.1" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Q Linear Scans (Number of Queries (Q)=20): 26.52 Total Runtime (ms)</title></circle>
+<circle cx="311.4" cy="197.6" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Q Linear Scans (Number of Queries (Q)=32): 40.82 Total Runtime (ms)</title></circle>
+<circle cx="392.6" cy="186.4" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Q Linear Scans (Number of Queries (Q)=40): 59.50 Total Runtime (ms)</title></circle>
+<circle cx="473.7" cy="167.5" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Q Linear Scans (Number of Queries (Q)=60): 91.08 Total Runtime (ms)</title></circle>
+<circle cx="554.9" cy="138.8" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Q Linear Scans (Number of Queries (Q)=100): 139.06 Total Runtime (ms)</title></circle>
+<circle cx="636.0" cy="80.9" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>Q Linear Scans (Number of Queries (Q)=150): 235.72 Total Runtime (ms)</title></circle>
+<path d="M68.0,162.8 L149.1,162.7 L230.3,162.7 L311.4,162.7 L392.6,162.7 L473.7,162.7 L554.9,162.6 L636.0,162.6 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig1_3-grad-1)"/>
+<path d="M68.0,162.8 L149.1,162.7 L230.3,162.7 L311.4,162.7 L392.6,162.7 L473.7,162.7 L554.9,162.6 L636.0,162.6" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="162.8" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Q Binary (Number of Queries (Q)=1): 99.00 Total Runtime (ms)</title></circle>
+<circle cx="149.1" cy="162.7" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Q Binary (Number of Queries (Q)=10): 99.02 Total Runtime (ms)</title></circle>
+<circle cx="230.3" cy="162.7" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Q Binary (Number of Queries (Q)=20): 99.04 Total Runtime (ms)</title></circle>
+<circle cx="311.4" cy="162.7" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Q Binary (Number of Queries (Q)=32): 99.06 Total Runtime (ms)</title></circle>
+<circle cx="392.6" cy="162.7" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Q Binary (Number of Queries (Q)=40): 99.08 Total Runtime (ms)</title></circle>
+<circle cx="473.7" cy="162.7" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Q Binary (Number of Queries (Q)=60): 99.11 Total Runtime (ms)</title></circle>
+<circle cx="554.9" cy="162.6" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Q Binary (Number of Queries (Q)=100): 99.18 Total Runtime (ms)</title></circle>
+<circle cx="636.0" cy="162.6" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Sort + Q Binary (Number of Queries (Q)=150): 99.27 Total Runtime (ms)</title></circle>
+<text x="74" y="75" font-size="9" font-weight="700" fill="#64748B">TOTAL RUNTIME (MS)</text>
+<text x="352.0" y="257" text-anchor="middle" font-size="9" font-weight="600" fill="#64748B">Number of Queries (Q)</text>
+</svg></div>
+      <figcaption>Experimental break-even on unsorted N = 50,000 airspace IDs (Task 1.3).</figcaption>
+    </figure>
+    
+
+      <h3 class="task-title">Task 1.4 — Merge Live Flight Updates (n = 10,000 Master)</h3>
+      <div class="proof-box">
+        <strong>Strategy B Two-Pointer Exact Comparison Bounds:</strong>
+        <ul>
+          <li><strong>Exact Minimum = <code>min(n, m)</code>:</strong> Occurs when arrays are disjoint (e.g., all <em>m</em> batch items precede <code>master[0]</code>, or all <em>n</em> master items precede <code>batch[0]</code>), emptying one pointer after <code>min(n, m)</code> comparisons and copying remaining elements with zero comparisons.</li>
+          <li><strong>Exact Maximum = <code>n + m &minus; 1</code>:</strong> Occurs when elements alternate down to the final element (each step emits 1 element until 1 element remains uncompared in one array, requiring <code>(n + m) - 1</code> comparisons).</li>
+        </ul>
+      </div>
+      <table>
+        <thead><tr><th>Strategy</th><th>Comparisons / Time Complexity</th><th>Shifts Complexity</th><th>Extra Space</th><th>Recommended Regime</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A: Append + Re-sort</strong></td><td>&Theta;((n + m) log(n + m))</td><td>&Theta;((n + m) log(n + m))</td><td>O(n + m)</td><td>None (loses linear structure)</td></tr>
+          <tr><td><strong>B: Two-Pointer Merge</strong></td><td>min(n, m) .. n + m &minus; 1 &isin; <strong>&Theta;(n + m)</strong></td><td>n + m</td><td>O(n + m)</td><td><strong>m = &radic;n</strong> and <strong>m = n</strong> (optimal scaling)</td></tr>
+          <tr><td><strong>C: Binary Insert + Shift</strong></td><td>&Theta;(m log n) comps; <strong>&Theta;(mn)</strong> total</td><td>O(mn) worst / avg</td><td>O(1) auxiliary</td><td><strong>m = 5</strong> micro-batches only</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Regime</th><th>Strategy</th><th class="num">Comparisons</th><th class="num">Array Shifts</th><th class="num">Time (ms)</th></tr></thead>
+        <tbody><tr class=''><td>m = 5 (micro-batch)</td><td>Strategy A: Append + Re-sort</td><td class='num'>64,682</td><td class='num'>133,696</td><td class='num'>17.2957</td></tr><tr class=''><td>m = 5 (micro-batch)</td><td>Strategy B: Two-Pointer Merge</td><td class='num'>8,206</td><td class='num'>10,005</td><td class='num'>1.5165</td></tr><tr class=''><td>m = 5 (micro-batch)</td><td>Strategy C: Binary Insert + Shift</td><td class='num'>67</td><td class='num'>19,405</td><td class='num'>1.0146</td></tr><tr class=''><td>m = sqrt(n) (100)</td><td>Strategy A: Append + Re-sort</td><td class='num'>65,915</td><td class='num'>135,216</td><td class='num'>17.1844</td></tr><tr class=''><td>m = sqrt(n) (100)</td><td>Strategy B: Two-Pointer Merge</td><td class='num'>9,974</td><td class='num'>10,100</td><td class='num'>1.4952</td></tr><tr class=''><td>m = sqrt(n) (100)</td><td>Strategy C: Binary Insert + Shift</td><td class='num'>1,335</td><td class='num'>475,761</td><td class='num'>25.6897</td></tr><tr class=''><td>m = n (10000)</td><td>Strategy A: Append + Re-sort</td><td class='num'>149,215</td><td class='num'>297,232</td><td class='num'>37.1140</td></tr><tr class=''><td>m = n (10000)</td><td>Strategy B: Two-Pointer Merge</td><td class='num'>19,999</td><td class='num'>20,000</td><td class='num'>2.5002</td></tr><tr class='warn-row'><td>m = n (10000)</td><td>Strategy C: Binary Insert + Shift</td><td class='num'>139,044</td><td class='num'>50,398,725</td><td class='num'>2742.1003</td></tr></tbody>
+      </table>
+      <div class="callout-pass">
+        <strong>Which Method to Use:</strong>
+        For tiny batches (<code>m = 5</code>), Strategy C uses the fewest comparisons (67) and runs slightly faster (1.01 ms vs 1.52 ms).
+        For <code>m = &radic;n (100)</code> and <code>m = n (10,000)</code>, <strong>Strategy B</strong> (&Theta;(n + m), 1.50–2.50 ms) is clearly best because Strategy C grows quadratically to <strong>50,398,725 shifts (2,742.10 ms)</strong> at <em>m = n</em>.
+      </div>
+    </section>
+    
+    
+    <section class="page-break" id="sec-case2">
+      <h2 class="section-title">Case 2: Payload &amp; Battery Allocation + Official Hand-Trace</h2>
+
+      <div class="callout-warn">
+        <h4 style="margin-top:0;color:#92400E;">Hand-Trace Example (W = 100.0 kg)</h4>
+        <table>
+          <thead><tr><th>Cargo Item</th><th>Type</th><th class="num">Weight</th><th class="num">Value</th><th class="num">Value / Weight Ratio</th></tr></thead>
+          <tbody><tr><td>Defibrillator Unit</td><td>Indivisible</td><td class='num'>60.0 kg</td><td class='num'>180.0</td><td class='num'><strong>3.00</strong></td></tr><tr><td>Vaccine Cooler A</td><td>Indivisible</td><td class='num'>50.0 kg</td><td class='num'>140.0</td><td class='num'><strong>2.80</strong></td></tr><tr><td>Vaccine Cooler B</td><td>Indivisible</td><td class='num'>50.0 kg</td><td class='num'>140.0</td><td class='num'><strong>2.80</strong></td></tr><tr><td>Saline Solution</td><td>Divisible</td><td class='num'>30.0 kg</td><td class='num'>60.0</td><td class='num'><strong>2.00</strong></td></tr><tr><td>Nutrient Gel</td><td>Divisible</td><td class='num'>40.0 kg</td><td class='num'>40.0</td><td class='num'><strong>1.00</strong></td></tr></tbody>
+        </table>
+        <ol>
+          <li><strong>Greedy Rule:</strong> Picks <em>Defibrillator</em> (60 kg, 180; 40 kg left) &rarr; skips <em>Vaccine Cooler A</em> (50 &gt; 40) and <em>Vaccine Cooler B</em> (50 &gt; 40) &rarr; picks <em>Saline Solution</em> (30 kg, 60; 10 kg left) &rarr; takes 10/40 kg (25%) of <em>Nutrient Gel</em> (+10). <strong>Total = 250.0</strong>.</li>
+          <li><strong>Hybrid Exact Optimum (Task 2.2):</strong> Picks indivisible pair <code>{Vaccine Cooler A, Vaccine Cooler B}</code> (50 + 50 = 100 kg, 0 kg left). <strong>Total = 280.0</strong>.</li>
+          <li><strong>Fractional Upper Bound (If All Divisible):</strong> Takes <em>Defibrillator</em> (60 kg, 180) + 40/50 (80%) of <em>Vaccine Cooler A</em> (+112). <strong>Total UB = 292.0</strong>.</li>
+          <li><strong>Why the Results Differ:</strong> Greedy fills 60 kg early and misses the two 50 kg coolers, losing <strong>30.0 points (10.71%)</strong>. The <strong>12.0-point (4.11%)</strong> gap below UB is the integrality gap from whole-item limits.</li>
+        </ol>
+      </div>
+
+      <h3 class="task-title">Task 2.1 — Granular Payload (Fractional Knapsack &amp; Exchange Argument)</h3>
+      <pre class="code-block">def fractional_knapsack_by_ratio(items, W):
+  rem, total_val = W, 0.0
+  for item in sort_descending(items, key=lambda x: x.value / x.weight):  # O(n log n)
+    take = min(item.weight, rem)
+    total_val += take * (item.value / item.weight)
+    rem -= take
+    if rem <= 1e-12: break
+  return total_val</pre>
+      <div class="proof-box">
+        <strong>Exchange-Argument Optimality Proof:</strong> Sort items by ratio <em>r<sub>1</sub> &ge; r<sub>2</sub> &ge; &hellip; &ge; r<sub>n</sub></em> and suppose greedy picks weight vector <em>(g<sub>1</sub>, &hellip;, g<sub>n</sub>)</em> while some optimal load <em>O = (o<sub>1</sub>, &hellip;, o<sub>n</sub>)</em> differs. At the first index <em>k</em> where <em>o<sub>k</sub> &lt; g<sub>k</sub></em>, capacity conservation forces total weight taken after <em>k</em> in <em>O</em> to be strictly at least <em>&delta; = g<sub>k</sub> &minus; o<sub>k</sub></em>. Replacing <em>&delta;</em> kg from items <em>j &gt; k</em> with <em>&delta;</em> kg of item <em>k</em> keeps capacity invariant while changing value by <em>&delta;(r<sub>k</sub> &minus; r<sub>j</sub>) &ge; 0</em>. Repeating converges <em>O &rarr; G</em> with no value loss. Total time: <strong>&Theta;(n log n)</strong> (dominated by sorting) + <em>&Theta;(n)</em> linear fill.
+      </div>
+      <table>
+        <thead><tr><th>Counterexample Case (W = 50 kg)</th><th class="num">Ratio Greedy</th><th class="num">Highest-Value</th><th class="num">Lowest-Weight</th><th>Why Alternative Fails</th></tr></thead>
+        <tbody>
+          <tr><td><code>highest_value_fails</code> [(50,100), (25,90), (25,90)]</td><td class="num"><strong>180.0</strong></td><td class="num warn-row">100.0</td><td class="num">180.0</td><td>Saturates W=50 with low-density heavy item (r=2.0 vs 3.6)</td></tr>
+          <tr><td><code>lowest_weight_fails</code> [(10,10), (50,200)]</td><td class="num"><strong>200.0</strong></td><td class="num">200.0</td><td class="num warn-row">170.0</td><td>Wastes 10 kg on cheap Bulk Grain (r=1.0 vs r=4.0 fuel)</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="task-title">Task 2.2 — Load Hybrid Cargo (Prefix Binary Search Optimization)</h3>
+      <div class="grid-2">
+        <pre class="code-block"># Version 1 (Naive Re-Sort/Scan)
+for mask in range(1 << k):
+  if wt(mask) <= W:
+    div_val = fractional_sort_scan(bulk, W - wt(mask))
+    best = max(best, val(mask) + div_val)</pre>
+        <pre class="code-block"># Version 2 (Prefix Sum + O(log m) Binary Search)
+pref_w, pref_v = build_sorted_prefix(bulk) # O(m log m) once
+for mask in range(1 << k):
+  if wt(mask) <= W:
+    idx = bisect_right(pref_w, W - wt(mask))
+    best = max(best, val(mask) + fill(idx))</pre>
+      </div>
+      <div class="proof-box">
+        <strong>Cost &amp; Estimate for k = 20, m = 10<sup>5</sup>:</strong>
+        Version 1 takes <strong>O(2<sup>k</sup> &middot; m log m)</strong> (~<strong>1,741,647,037,012 ops</strong> re-sorting, or <strong>104,857,600,000 ops</strong> scanning), while Version 2 sorts once in <em>O(m log m)</em> and uses <em>O(log m)</em> binary search per subset = <strong>O(m log m + 2<sup>k</sup> log m)</strong> = <strong>19,177,434 ops</strong> (5,467.76&times; fewer ops than scanning, 90,817.52&times; fewer than re-sorting).
+        <br />
+        <strong>k = 35 Intractability &amp; Sacrificed Guarantees:</strong> Enumerating <em>2<sup>35</sup> = 34,359,738,368</em> crate subsets exceeds practical compute budgets (minutes to hours even in low-level code). Our polynomial fallback (ratio-sorted beam search over the top <em>B</em> candidate states plus O(log m) prefix fill) finishes in <strong>1.33 ms</strong> (value 892.8 across 243 evaluated states), but <strong>sacrifices global optimality guarantees</strong>: pruning lower-density crate combinations can discard a subset of slightly lower ratio items that packs total weight <em>W</em> more tightly.
+      </div>
+      
+    <figure class="chart-card">
+      <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 2.2: Hybrid Cargo Runtime (k = 8 Whole Crates, Varying Bulk m)">
+<defs>
+<linearGradient id="fig2_2-grad-0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E11D48" stop-opacity="0.16"/><stop offset="100%" stop-color="#E11D48" stop-opacity="0.01"/></linearGradient>
+<linearGradient id="fig2_2-grad-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="0.16"/><stop offset="100%" stop-color="#059669" stop-opacity="0.01"/></linearGradient>
+</defs>
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 2.2: Hybrid Cargo Runtime (k = 8 Whole Crates, Varying Bulk m)</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">Pre-sorted prefix sums + binary search avoid re-scanning each subset</text>
+<circle cx="22.0" cy="49" r="4" fill="#E11D48"/><text x="30.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">V1 Naive O(2^k m)</text>
+<circle cx="150.0" cy="49" r="4" fill="#059669"/><text x="158.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">V2 Prefix + BS</text>
+<line x1="68" y1="222.0" x2="636" y2="222.0" stroke="#94A3B8" stroke-width="1"/>
+<text x="60" y="225.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="68" y1="182.5" x2="636" y2="182.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="185.5" text-anchor="end" font-size="9.5" fill="#475569">182.46</text>
+<line x1="68" y1="143.0" x2="636" y2="143.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="146.0" text-anchor="end" font-size="9.5" fill="#475569">364.92</text>
+<line x1="68" y1="103.5" x2="636" y2="103.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="106.5" text-anchor="end" font-size="9.5" fill="#475569">547.37</text>
+<line x1="68" y1="64.0" x2="636" y2="64.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">729.83</text>
+<line x1="68.0" y1="222" x2="68.0" y2="226" stroke="#94A3B8"/>
+<text x="68.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">50</text>
+<line x1="257.3" y1="222" x2="257.3" y2="226" stroke="#94A3B8"/>
+<text x="257.3" y="244" text-anchor="middle" font-size="9.5" fill="#334155">200</text>
+<line x1="446.7" y1="222" x2="446.7" y2="226" stroke="#94A3B8"/>
+<text x="446.7" y="244" text-anchor="middle" font-size="9.5" fill="#334155">600</text>
+<line x1="636.0" y1="222" x2="636.0" y2="226" stroke="#94A3B8"/>
+<text x="636.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">1200</text>
+<path d="M68.0,218.4 L257.3,203.9 L446.7,160.7 L636.0,80.9 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig2_2-grad-0)"/>
+<path d="M68.0,218.4 L257.3,203.9 L446.7,160.7 L636.0,80.9" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="218.4" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>V1 Naive O(2^k m) (Divisible Bulk Containers (m)=50): 16.75 Runtime (ms)</title></circle>
+<circle cx="257.3" cy="203.9" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>V1 Naive O(2^k m) (Divisible Bulk Containers (m)=200): 83.45 Runtime (ms)</title></circle>
+<circle cx="446.7" cy="160.7" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>V1 Naive O(2^k m) (Divisible Bulk Containers (m)=600): 283.07 Runtime (ms)</title></circle>
+<circle cx="636.0" cy="80.9" r="3.4" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"><title>V1 Naive O(2^k m) (Divisible Bulk Containers (m)=1200): 651.64 Runtime (ms)</title></circle>
+<path d="M68.0,221.9 L257.3,221.7 L446.7,221.5 L636.0,221.3 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig2_2-grad-1)"/>
+<path d="M68.0,221.9 L257.3,221.7 L446.7,221.5 L636.0,221.3" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="221.9" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>V2 Prefix + BS (Divisible Bulk Containers (m)=50): 0.449 Runtime (ms)</title></circle>
+<circle cx="257.3" cy="221.7" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>V2 Prefix + BS (Divisible Bulk Containers (m)=200): 1.17 Runtime (ms)</title></circle>
+<circle cx="446.7" cy="221.5" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>V2 Prefix + BS (Divisible Bulk Containers (m)=600): 2.13 Runtime (ms)</title></circle>
+<circle cx="636.0" cy="221.3" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>V2 Prefix + BS (Divisible Bulk Containers (m)=1200): 3.39 Runtime (ms)</title></circle>
+<text x="74" y="75" font-size="9" font-weight="700" fill="#64748B">RUNTIME (MS)</text>
+<text x="352.0" y="257" text-anchor="middle" font-size="9" font-weight="600" fill="#64748B">Divisible Bulk Containers (m)</text>
+</svg></div>
+      <figcaption>Version 1 vs Version 2 runtime as bulk item count m increases (Task 2.2).</figcaption>
+    </figure>
+    
+
+      <h3 class="task-title">Task 2.3 — Stress-Test Greedy on 0/1 Indivisible Crates</h3>
+      <p>
+        <strong>3-Item Counterexample (W = 50):</strong> Items <code>(10, 60)</code> [r=6], <code>(20, 100)</code> [r=5], <code>(30, 120)</code> [r=4].
+        Fractional optimal is 240.0, 0/1 Greedy picks <code>10 + 20 = 160.0</code> (leaving 20 kg empty), while 0/1 DP and Exhaustive pick <code>20 + 30 = 220.0</code>.
+        Over <strong>200 random trials (n = 12)</strong>, greedy matched the exact optimum <strong>52.5%</strong> of the time (<strong>fails 47.5%</strong>, avg gap <strong>1.3294%</strong>, max gap <strong>10.8871%</strong>), while <strong>O(nW) DP</strong> matched Exhaustive on all 200/200 trials in 30.95 ms vs 699.48 ms.
+      </p>
+      <div class="proof-box">
+        <strong>Why O(nW) DP Beats Exhaustive O(2<sup>n</sup>) When W Is Moderately Bounded:</strong>
+        Exhaustive subset search checks every combination of <em>n</em> crates independently (2<sup>n</sup> states), exploding once <em>n &gt; 25</em> regardless of weight capacity. Bottom-up DP is <strong>pseudo-polynomial</strong> in numeric integer capacity <em>W</em>: it collapses all item subsets sharing the same prefix count <em>i</em> and integer weight <em>w</em> into a single optimal state <code>dp[i][w]</code>, trading exponential growth in <em>n</em> for linear dependence on <em>W</em> (ideal when weights are moderate integers, whereas <em>2<sup>n</sup></em> beats DP only when <em>n</em> is tiny or <em>W</em> is fractional/huge like 10<sup>9</sup>).
+      </div>
+      
+    <figure class="chart-card">
+      <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 245" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 2.3: 0/1 Knapsack Greedy Error Histogram (200 Trials, n = 12)">
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 2.3: 0/1 Knapsack Greedy Error Histogram (200 Trials, n = 12)</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">Greedy hits exact DP optimum on 52.5% of trials (misses 47.5%, max gap 10.8871%)</text>
+<line x1="72" y1="209.0" x2="638" y2="209.0" stroke="#94A3B8"/>
+<text x="64" y="212.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="72" y1="136.5" x2="638" y2="136.5" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="139.5" text-anchor="end" font-size="9.5" fill="#475569">60.37</text>
+<line x1="72" y1="64.0" x2="638" y2="64.0" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">120.75</text>
+<rect x="107.6" y="82.9" width="42.0" height="126.1" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="128.6" y="78.9" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">105</text>
+<text x="128.6" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">0% (Exact)</text>
+<rect x="220.8" y="157.4" width="42.0" height="51.6" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="241.8" y="153.4" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">43</text>
+<text x="241.8" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">(0, 2%]</text>
+<rect x="334.0" y="159.8" width="42.0" height="49.2" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="355.0" y="155.8" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">41</text>
+<text x="355.0" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">(2, 5%]</text>
+<rect x="447.2" y="201.8" width="42.0" height="7.2" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="468.2" y="197.8" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">6</text>
+<text x="468.2" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">(5, 8%]</text>
+<rect x="560.4" y="203.0" width="42.0" height="6.0" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="581.4" y="199.0" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">5</text>
+<text x="581.4" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">&gt; 8%</text>
+<text x="12" y="136.5" font-size="9" font-weight="700" fill="#64748B" transform="rotate(-90 12 136.5)" text-anchor="middle">Instances Count</text>
+</svg></div>
+      <figcaption>200-trial 0/1 Knapsack optimality-gap distribution (Task 2.3).</figcaption>
+    </figure>
+    
+
+      <h3 class="task-title">Task 2.4 — Dispatch Dual-Drone Squadron (Sequential vs 3^n vs W1+W2 UB)</h3>
+      <p>
+        <strong>Concrete Failing Instance (W1 = 10.0 kg, W2 = 8.0 kg):</strong>
+        Pool = <code>Telemetry Hub A (6, 13)</code>, <code>Cryo Cell B (5, 10)</code>, <code>Cryo Cell C (5, 10)</code>, <code>Optical Pod D (4, 7)</code>.
+      </p>
+      <table>
+        <thead><tr><th>Dispatch Strategy</th><th>Complexity</th><th class="num">Concrete Failing Case</th><th class="num">25 Random Trials (n = 10) Summary</th></tr></thead>
+        <tbody>
+          <tr class="warn-row"><td><strong>Sequential Ratio-Greedy</strong></td><td>O(n log n)</td><td class="num"><strong>30.0</strong> (D1: A+D, D2: B)</td><td class="num">Suboptimal on 23/25 (avg gap 7.191%)</td></tr>
+          <tr class="best-row"><td><strong>Exhaustive 3<sup>n</sup> Search</strong></td><td>&Theta;(3<sup>n</sup>)</td><td class="num"><strong>33.0</strong> (D1: B+C, D2: A)</td><td class="num">Exact optimum reference (100% optimal)</td></tr>
+          <tr><td><strong>Fractional (W1 + W2) Upper Bound</strong></td><td>O(n log n)</td><td class="num"><strong>36.5</strong> (18 kg pooled)</td><td class="num">Average +2.28% ceiling above exact 3<sup>n</sup></td></tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Upper Bound Tightness:</strong> The <em>W1 + W2</em> fractional bound is strictly a ceiling because it relaxes <em>both</em> discrete bin boundaries (splitting a crate between Drone 1 and Drone 2) and item indivisibility, leaving an average <strong>2.28%</strong> gap above the true 3<sup>n</sup> optimum.
+      </p>
+    </section>
+    
+    
+    <section class="page-break" id="sec-case3">
+      <h2 class="section-title">Case 3: Hangar Automation &amp; Flight Path Combinatorics</h2>
+
+      <h3 class="task-title">Task 3.1 — Automated Battery Stack Re-indexing (Tower of Hanoi)</h3>
+      <pre class="code-block">def transfer_stack(n, bay_A, bay_B, bay_C):
+  if n == 0: return                      # Base case: zero modules remaining
+  transfer_stack(n - 1, bay_A, bay_C, bay_B)
+  move_single_module(bay_A -&gt; bay_C)      # +45 seconds robotic actuation
+  transfer_stack(n - 1, bay_B, bay_A, bay_C)</pre>
+      <div class="proof-box">
+        <strong>Recurrence &amp; Master Theorem Exclusion:</strong> Let <em>M(n)</em> be move count: <code>M(n) = 2M(n &minus; 1) + 1</code> with <code>M(0) = 0, M(1) = 1</code>. Backward substitution:
+        <div class="math-line">M(n) = 2[2M(n&minus;2) + 1] + 1 = 2<sup>2</sup>M(n&minus;2) + 2 + 1 = &hellip; = 2<sup>k</sup>M(n&minus;k) + &sum;<sub>j=0..k-1</sub> 2<sup>j</sup> &rArr; <strong>M(n) = 2<sup>n</sup> &minus; 1 &isin; &Theta;(2<sup>n</sup>)</strong></div>
+        Master Theorem requires divide-and-conquer reduction <em>T(n/b)</em> (subproblem shrinks multiplicatively); here size reduces subtractively (<em>n &minus; 1</em>), causing exponential branching. For safety, cap hangar stacks at <strong>n &le; 8 modules</strong> (&le; 3.19 hours).
+      </div>
+      <table>
+        <thead><tr><th class="num">Stack n</th><th class="num">Moves (2^n - 1)</th><th class="num">Seconds</th><th class="num">Minutes</th><th class="num">Hours</th><th class="num">Days</th></tr></thead>
+        <tbody><tr class=''><td class='num'>5</td><td class='num'>31</td><td class='num'>1,395 s</td><td class='num'>23.25 m</td><td class='num'>0.39 h</td><td class='num'>0.02 days</td></tr><tr class=''><td class='num'>10</td><td class='num'>1,023</td><td class='num'>46,035 s</td><td class='num'>767.25 m</td><td class='num'>12.79 h</td><td class='num'>0.53 days</td></tr><tr class='warn-row'><td class='num'>20</td><td class='num'>1,048,575</td><td class='num'>47,185,875 s</td><td class='num'>786,431.25 m</td><td class='num'>13,107.19 h</td><td class='num'>546.13 days</td></tr></tbody>
+      </table>
+
+      <h3 class="task-title">Task 3.2 — Battery Wear &amp; Closed-Form Cost Induction</h3>
+      <div class="proof-box">
+        <strong>Proof by Induction (Moves per Module &amp; Total Cost C(n)):</strong>
+        <ol>
+          <li><strong>Moves of Module <em>i</em>:</strong> Base <em>n = 1</em> moves Module 1 exactly <code>2^(1-1) = 1</code> time. Assume true for <em>n - 1</em>: to shift an <em>n</em>-stack, step 1 moves modules <code>1..n-1</code> once, step 2 moves bottom heavy module <em>n</em> <code>1 = 2^(n-n)</code> time, step 3 moves <code>1..n-1</code> again. Thus each <code>i &lt; n</code> moves <code>2 &middot; 2^(n-1-i) = 2^(n-i)</code> times, and total moves equal <code>&sum;<sub>i=1..n</sub> 2^(n-i) = 2^n - 1</code>.</li>
+          <li><strong>Closed Form for C(n) = &sum;<sub>i=1..n</sub> i &middot; 2<sup>n&minus;i</sup>:</strong> Let <em>S = C(n) = 1&middot;2<sup>n&minus;1</sup> + 2&middot;2<sup>n&minus;2</sup> + &hellip; + n&middot;2<sup>0</sup></em>. Multiply by 2: <em>2S = 1&middot;2<sup>n</sup> + 2&middot;2<sup>n&minus;1</sup> + &hellip; + n&middot;2<sup>1</sup></em>. Subtracting gives <em>C(n) = 2<sup>n</sup> + 2<sup>n&minus;1</sup> + &hellip; + 2<sup>1</sup> &minus; n = (2<sup>n+1</sup> &minus; 2) &minus; n</em> &rArr; <strong>C(n) = 2<sup>n+1</sup> &minus; n &minus; 2</strong>.</li>
+          <li><strong>Peak Wear Tie:</strong> Comparing Module 1 (<code>1 &middot; 2^(n-1)</code>) and Module 2 (<code>2 &middot; 2^(n-2) = 2^(n-1)</code>) shows both tie at the maximum <strong>2<sup>n&minus;1</sup> for all n &ge; 2</strong>.</li>
+        </ol>
+      </div>
+      <table>
+        <thead><tr><th class="num">n</th><th class="num">Total Moves</th><th class="num">Simulated Cost</th><th class="num">Closed-Form 2^(n+1)-n-2</th><th>Match</th><th>Peak Wear Tie</th></tr></thead>
+        <tbody><tr><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td>PASS</td><td>Modules [1] (1 cr)</td></tr><tr><td class='num'>2</td><td class='num'>3</td><td class='num'>4</td><td class='num'>4</td><td>PASS</td><td>Modules [1, 2] (2 cr)</td></tr><tr><td class='num'>3</td><td class='num'>7</td><td class='num'>11</td><td class='num'>11</td><td>PASS</td><td>Modules [1, 2] (4 cr)</td></tr><tr><td class='num'>4</td><td class='num'>15</td><td class='num'>26</td><td class='num'>26</td><td>PASS</td><td>Modules [1, 2] (8 cr)</td></tr><tr><td class='num'>5</td><td class='num'>31</td><td class='num'>57</td><td class='num'>57</td><td>PASS</td><td>Modules [1, 2] (16 cr)</td></tr><tr><td class='num'>6</td><td class='num'>63</td><td class='num'>120</td><td class='num'>120</td><td>PASS</td><td>Modules [1, 2] (32 cr)</td></tr><tr><td class='num'>7</td><td class='num'>127</td><td class='num'>247</td><td class='num'>247</td><td>PASS</td><td>Modules [1, 2] (64 cr)</td></tr><tr><td class='num'>8</td><td class='num'>255</td><td class='num'>502</td><td class='num'>502</td><td>PASS</td><td>Modules [1, 2] (128 cr)</td></tr><tr><td class='num'>9</td><td class='num'>511</td><td class='num'>1,013</td><td class='num'>1,013</td><td>PASS</td><td>Modules [1, 2] (256 cr)</td></tr><tr><td class='num'>10</td><td class='num'>1,023</td><td class='num'>2,036</td><td class='num'>2,036</td><td>PASS</td><td>Modules [1, 2] (512 cr)</td></tr></tbody>
+      </table>
+      
+    <figure class="chart-card">
+      <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 245" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 3.2: Per-Module Battery Wear for n = 5 (2^(n-i) Moves * i)">
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 3.2: Per-Module Battery Wear for n = 5 (2^(n-i) Moves * i)</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">Modules 1 and 2 tie at max wear 2^(n-1) = 16 despite different weights</text>
+<line x1="72" y1="209.0" x2="638" y2="209.0" stroke="#94A3B8"/>
+<text x="64" y="212.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="72" y1="136.5" x2="638" y2="136.5" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="139.5" text-anchor="end" font-size="9.5" fill="#475569">9.20</text>
+<line x1="72" y1="64.0" x2="638" y2="64.0" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">18.40</text>
+<rect x="107.6" y="82.9" width="42.0" height="126.1" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="128.6" y="78.9" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">16 PEAK</text>
+<text x="128.6" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">M1 (16x)</text>
+<rect x="220.8" y="82.9" width="42.0" height="126.1" rx="3" fill="#D97706" fill-opacity="0.9"/>
+<text x="241.8" y="78.9" text-anchor="middle" font-size="9" font-weight="700" fill="#D97706">16 PEAK</text>
+<text x="241.8" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">M2 (8x)</text>
+<rect x="334.0" y="114.4" width="42.0" height="94.6" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="355.0" y="110.4" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">12</text>
+<text x="355.0" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">M3 (4x)</text>
+<rect x="447.2" y="146.0" width="42.0" height="63.0" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="468.2" y="142.0" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">8</text>
+<text x="468.2" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">M4 (2x)</text>
+<rect x="560.4" y="169.6" width="42.0" height="39.4" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="581.4" y="165.6" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">5</text>
+<text x="581.4" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">M5 (1x)</text>
+<text x="12" y="136.5" font-size="9" font-weight="700" fill="#64748B" transform="rotate(-90 12 136.5)" text-anchor="middle">Wear Credits</text>
+</svg></div>
+      <figcaption>Wear cost across modules 1..5 showing Modules 1 and 2 tied at 16 (Task 3.2).</figcaption>
+    </figure>
+    
+
+      <h3 class="task-title">Task 3.3 — Waypoint Hop Sequences (Recursion Tree &amp; DP Speedup)</h3>
+      <div class="proof-box">
+        <strong>Exponential Bounds Proof (<code>T(n) = T(n&minus;1) + T(n&minus;2) + 1</code>, <code>T(1)=T(2)=1</code>):</strong>
+        <ul>
+          <li><strong>Upper Bound <em>T(n) &le; 2<sup>n</sup></em>:</strong> Base <code>n=1 (1 &le; 2), n=2 (1 &le; 4)</code>. Induction: <code>T(n) &le; 2^(n-1) + 2^(n-2) + 1 &lt; 2^(n-1) + 2^(n-1) = 2^n</code>.</li>
+          <li><strong>Lower Bound <em>T(n) &ge; 2<sup>n/2</sup></em> (<em>n &ge; 3</em>):</strong> Base <code>n=3: T(3) = 3 &ge; 2^1.5 &approx; 2.83</code>, <code>n=4: T(4) = 5 &ge; 2^2 = 4</code>. Induction: <code>T(n) &gt; 2T(n &minus; 2) &ge; 2 &middot; 2^((n-2)/2) = 2^(n/2)</code>. So naive recursion grows exponentially because the same subproblems are recomputed repeatedly (for example, <em>R(3)</em> is computed <strong>3 times</strong> at <em>n=6</em>).</li>
+        </ul>
+      </div>
+      
+    <figure class="chart-card">
+      <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 285" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Task 3.3 Full Recursion Tree for n=6">
+<text x="16" y="21" font-size="12.5" font-weight="700" fill="#0F172A">Figure 3.3A: Recursion Call Tree for R(6) = 13 (15 Total Calls)</text>
+<text x="16" y="36" font-size="10" fill="#475569">Amber nodes show repeated subproblems: R(3) called 3x, R(2) 5x, R(4) 2x.</text>
+<circle cx="485" cy="18" r="5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.5"/>
+<text x="495" y="21.5" font-size="9.5" fill="#334155">1st Call</text>
+<circle cx="560" cy="18" r="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="570" y="21.5" font-size="9.5" fill="#334155">Recomputed</text>
+<line x1="330.0" y1="58.0" x2="208.6" y2="104.0" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="208.6" y1="104.0" x2="135.7" y2="150.0" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="135.7" y1="150.0" x2="92.0" y2="196.0" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="92.0" y1="196.0" x2="65.7" y2="242.0" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="92.0" y1="196.0" x2="131.3" y2="242.0" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="135.7" y1="150.0" x2="201.3" y2="196.0" stroke="#D97706" stroke-width="1.5"/>
+<line x1="208.6" y1="104.0" x2="317.9" y2="150.0" stroke="#D97706" stroke-width="1.5"/>
+<line x1="317.9" y1="150.0" x2="288.7" y2="196.0" stroke="#D97706" stroke-width="1.5"/>
+<line x1="317.9" y1="150.0" x2="361.6" y2="196.0" stroke="#D97706" stroke-width="1.5"/>
+<line x1="330.0" y1="58.0" x2="512.2" y2="104.0" stroke="#D97706" stroke-width="1.5"/>
+<line x1="512.2" y1="104.0" x2="463.6" y2="150.0" stroke="#D97706" stroke-width="1.5"/>
+<line x1="463.6" y1="150.0" x2="434.4" y2="196.0" stroke="#D97706" stroke-width="1.5"/>
+<line x1="463.6" y1="150.0" x2="507.3" y2="196.0" stroke="#D97706" stroke-width="1.5"/>
+<line x1="512.2" y1="104.0" x2="585.0" y2="150.0" stroke="#D97706" stroke-width="1.5"/>
+<circle cx="330.0" cy="58.0" r="15.5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.7"/>
+<text x="330.0" y="61.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0C4A6E">R(6)</text>
+<circle cx="208.6" cy="104.0" r="15.5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.7"/>
+<text x="208.6" y="107.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0C4A6E">R(5)</text>
+<circle cx="135.7" cy="150.0" r="15.5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.7"/>
+<text x="135.7" y="153.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0C4A6E">R(4)</text>
+<circle cx="92.0" cy="196.0" r="15.5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.7"/>
+<text x="92.0" y="199.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0C4A6E">R(3)</text>
+<circle cx="65.7" cy="242.0" r="15.5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.7"/>
+<text x="65.7" y="245.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0C4A6E">R(2)</text>
+<circle cx="131.3" cy="242.0" r="15.5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.7"/>
+<text x="131.3" y="245.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0C4A6E">R(1)</text>
+<circle cx="201.3" cy="196.0" r="15.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+<text x="201.3" y="199.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">R(2)</text>
+<circle cx="317.9" cy="150.0" r="15.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+<text x="317.9" y="153.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">R(3)</text>
+<circle cx="288.7" cy="196.0" r="15.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+<text x="288.7" y="199.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">R(2)</text>
+<circle cx="361.6" cy="196.0" r="15.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+<text x="361.6" y="199.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">R(1)</text>
+<circle cx="512.2" cy="104.0" r="15.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+<text x="512.2" y="107.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">R(4)</text>
+<circle cx="463.6" cy="150.0" r="15.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+<text x="463.6" y="153.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">R(3)</text>
+<circle cx="434.4" cy="196.0" r="15.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+<text x="434.4" y="199.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">R(2)</text>
+<circle cx="507.3" cy="196.0" r="15.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+<text x="507.3" y="199.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">R(1)</text>
+<circle cx="585.0" cy="150.0" r="15.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+<text x="585.0" y="153.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">R(2)</text>
+</svg></div>
+      <figcaption>Full call tree for R(6)=13 showing 15 calls and overlapping subproblem clusters (Task 3.3).</figcaption>
+    </figure>
+    
+      <table>
+        <thead><tr><th class="num">Altitude n</th><th class="num">R(n) Sequences</th><th class="num">Naive Calls</th><th class="num">Naive (ms)</th><th class="num">DP Loop Ops</th><th class="num">DP (ms)</th></tr></thead>
+        <tbody><tr><td class='num'>10</td><td class='num'>89</td><td class='num'>109</td><td class='num'>0.012</td><td class='num'>8</td><td class='num highlight-row'>0.0074</td></tr><tr><td class='num'>20</td><td class='num'>10,946</td><td class='num'>13,529</td><td class='num'>0.774</td><td class='num'>18</td><td class='num highlight-row'>0.0022</td></tr><tr><td class='num'>30</td><td class='num'>1,346,269</td><td class='num'>1,664,079</td><td class='num'>100.300</td><td class='num'>28</td><td class='num highlight-row'>0.0018</td></tr><tr><td class='num'>40</td><td class='num'>165,580,141</td><td class='num'>204,668,309</td><td class='num'>12520.313</td><td class='num'>38</td><td class='num highlight-row'>0.0084</td></tr></tbody>
+      </table>
+      
+    <figure class="chart-card">
+      <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 245" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 3.3B: Waypoint Hops log10(Ops) — Recursion vs Iterative DP">
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 3.3B: Waypoint Hops log10(Ops) — Recursion vs Iterative DP</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">At n = 40: Recursion runs 204,668,309 calls (12,520 ms) vs DP 38 ops (0.0084 ms)</text>
+<rect x="16.0" y="44" width="9" height="9" rx="2" fill="#E11D48"/><text x="29.0" y="52" font-size="9.8" font-weight="600" fill="#334155">log10 Naive</text><rect x="110.0" y="44" width="9" height="9" rx="2" fill="#059669"/><text x="123.0" y="52" font-size="9.8" font-weight="600" fill="#334155">log10 DP</text>
+<line x1="72" y1="209.0" x2="638" y2="209.0" stroke="#94A3B8"/>
+<text x="64" y="212.0" text-anchor="end" font-size="9.5" fill="#475569">10^0.0</text>
+<line x1="72" y1="136.5" x2="638" y2="136.5" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="139.5" text-anchor="end" font-size="9.5" fill="#475569">10^4.8</text>
+<line x1="72" y1="64.0" x2="638" y2="64.0" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">10^9.6</text>
+<rect x="98.8" y="178.0" width="42.0" height="31.0" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="119.8" y="174.0" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">109</text>
+<rect x="144.8" y="195.3" width="42.0" height="13.7" rx="3" fill="#059669" fill-opacity="0.9"/>
+<text x="165.8" y="191.3" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">8 ops</text>
+<text x="142.8" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n = 10</text>
+<rect x="240.2" y="146.3" width="42.0" height="62.7" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="261.2" y="142.3" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">13,529</text>
+<rect x="286.2" y="189.9" width="42.0" height="19.1" rx="3" fill="#059669" fill-opacity="0.9"/>
+<text x="307.2" y="185.9" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">18 ops</text>
+<text x="284.2" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n = 20</text>
+<rect x="381.8" y="114.6" width="42.0" height="94.4" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="402.8" y="110.6" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">1.7M</text>
+<rect x="427.8" y="187.0" width="42.0" height="22.0" rx="3" fill="#059669" fill-opacity="0.9"/>
+<text x="448.8" y="183.0" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">28 ops</text>
+<text x="425.8" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n = 30</text>
+<rect x="523.2" y="82.9" width="42.0" height="126.1" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="544.2" y="78.9" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">204.7M</text>
+<rect x="569.2" y="185.0" width="42.0" height="24.0" rx="3" fill="#059669" fill-opacity="0.9"/>
+<text x="590.2" y="181.0" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">38 ops</text>
+<text x="567.2" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n = 40</text>
+<text x="12" y="136.5" font-size="9" font-weight="700" fill="#64748B" transform="rotate(-90 12 136.5)" text-anchor="middle">log10(Ops / Calls)</text>
+</svg></div>
+      <figcaption>Empirical explosion of recursive calls through n=40 vs O(n) iterative DP (Task 3.3).</figcaption>
+    </figure>
+    
+
+      <h3 class="task-title">Task 3.4 — Min-Max Sensor Calibration (Constant-Factor Tournament)</h3>
+      <div class="grid-2">
+        <pre class="code-block"># Method A: Two Sequential Scans (2n - 2 comps)
+def minmax_sequential(a):
+  lo = hi = a[0]
+  for x in a[1:]:
+    if x < lo: lo = x        # n - 1 comparisons
+  for x in a[1:]:
+    if x > hi: hi = x        # n - 1 comparisons
+  return lo, hi</pre>
+        <pre class="code-block"># Method B: Divide & Conquer Tournament (3n/2 - 2)
+def minmax_dc(a, lo, hi):
+  if lo == hi: return a[lo], a[lo]
+  if lo + 1 == hi: return (min(a[lo],a[hi]), max(a[lo],a[hi]))
+  mid = (lo + hi) // 2
+  lmin, lmax = minmax_dc(a, lo, mid)
+  rmin, rmax = minmax_dc(a, mid + 1, hi)
+  return (lmin if lmin <= rmin else rmin), (lmax if lmax >= rmax else rmax)</pre>
+      </div>
+      <div class="proof-box">
+        <strong>Tournament Recurrence Derivation (<em>n = 2<sup>k</sup></em>):</strong> Method A scans twice for <code>(n &minus; 1) + (n &minus; 1) = 2n &minus; 2</code> comparisons. Method B pairs leaves (<code>C(2) = 1</code>) and combines two halves using 2 comparisons (<code>min</code> + <code>max</code>):
+        <div class="math-line">C(n) = 2C(n/2) + 2, &nbsp; C(2) = 1</div>
+        <ul>
+          <li><strong>Master Theorem (Case 1):</strong> <em>a = 2, b = 2 &rArr; n<sup>log<sub>2</sub> 2</sup> = n</em>, while <em>f(n) = 2 = O(n<sup>1&minus;&epsilon;</sup>)</em> &rArr; <strong>C(n) = &Theta;(n)</strong>.</li>
+          <li><strong>Backward Substitution (<em>n = 2<sup>k</sup></em>):</strong> Expanding <em>k &minus; 1</em> levels to <em>C(2) = 1</em>: <em>C(n) = 2<sup>k&minus;1</sup>C(2) + &sum;<sub>j=0..k-2</sub> 2<sup>j</sup>&middot;2 = (n/2)&middot;1 + 2(n/2 &minus; 1)</em> &rArr; <strong>C(n) = <span class="frac"><span>3</span><span>2</span></span>n &minus; 2</strong>. Same <strong>&Theta;(n)</strong> order, with a <strong>25%</strong> smaller constant factor.</li>
+        </ul>
+      </div>
+      <table>
+        <thead><tr><th class="num">Sensors n</th><th class="num">Method A (2n-2)</th><th class="num">Method B (1.5n-2)</th><th class="num">Savings (%)</th><th>Verification</th></tr></thead>
+        <tbody><tr><td class='num'>8</td><td class='num'>14</td><td class='num highlight-row'>10</td><td class='num'>28.57%</td><td>Exact Match</td></tr><tr><td class='num'>16</td><td class='num'>30</td><td class='num highlight-row'>22</td><td class='num'>26.67%</td><td>Exact Match</td></tr><tr><td class='num'>1,024</td><td class='num'>2,046</td><td class='num highlight-row'>1,534</td><td class='num'>25.02%</td><td>Exact Match</td></tr><tr><td class='num'>4,096</td><td class='num'>8,190</td><td class='num highlight-row'>6,142</td><td class='num'>25.01%</td><td>Exact Match</td></tr></tbody>
+      </table>
+    </section>
+    
+    
+    <section class="page-break" id="sec-case4">
+      <h2 class="section-title">Case 4: Flight Controller Code Audit (Fragments F1–F9)</h2>
+
+      <h3 class="task-title">Task 4.1 — Asymptotic Analysis, Summations &amp; Master Theorem Audit</h3>
+      <table>
+        <thead>
+          <tr><th class="nowrap">Frag</th><th>Basic Op</th><th>Summation / Recurrence</th><th>Master Theorem Check</th><th>Tight &Theta;</th><th>Hardware Audit</th></tr>
+        </thead>
+        <tbody><tr class=''><td class='nowrap'><strong>F1</strong></td><td>work()</td><td><code>Summation: sum_{i=1..n} i = n(n+1)/2</code></td><td>N/A (iterative summation)</td><td><strong>Theta(n^2)</strong></td><td>n=16: ops=136, calls=0</td></tr><tr class=''><td class='nowrap'><strong>F2</strong></td><td>work()</td><td><code>Summation: n + n/2 + n/4 + ... &lt; 2n</code></td><td>N/A (geometric iterative sum)</td><td><strong>Theta(n)</strong></td><td>n=16: ops=31, calls=0</td></tr><tr class=''><td class='nowrap'><strong>F3</strong></td><td>work()</td><td><code>Summation: (floor(log2 n) + 1) * n</code></td><td>N/A (logarithmic outer stride)</td><td><strong>Theta(n log n)</strong></td><td>n=16: ops=80, calls=0</td></tr><tr class=''><td class='nowrap'><strong>F4</strong></td><td>work() / recursive addition</td><td><code>T(n) = 2T(n/2) + Theta(n)</code></td><td>Applies (Case 2): a=2, b=2, f(n)=n = Theta(n^(log_2 2))</td><td><strong>Theta(n log n)</strong></td><td>n=16: ops=64, calls=31</td></tr><tr class=''><td class='nowrap'><strong>F5</strong></td><td>recursive addition / call</td><td><code>T(n) = 2T(n-1) + Theta(1), T(0)=1</code></td><td>Violates Master Theorem: subtractive reduction (n-1), not division (n/b)</td><td><strong>Theta(2^n)</strong></td><td>n=16: ops=0, calls=131,071</td></tr><tr class=''><td class='nowrap'><strong>F6</strong></td><td>work()</td><td><code>T(n) = T(n/3) + Theta(n^2)</code></td><td>Applies (Case 3): a=1, b=3, n^(log_3 1)=1, f(n)=n^2 dominates with c=1/9&lt;1</td><td><strong>Theta(n^2)</strong></td><td>n=16: ops=281, calls=3</td></tr><tr class='warn-row'><td class='nowrap'><strong>F7</strong></td><td>work()</td><td><code>Infinite loop for n &gt;= 1 (j = 1 // 2 = 0 &lt;= n)</code></td><td>N/A (iterative defect)</td><td><strong>Non-terminating (Defective; Theta(n log n) after fix)</strong></td><td><span class='badge badge-err'>DEFECT (n=1, abort@10001)</span></td></tr><tr class='warn-row'><td class='nowrap'><strong>F8</strong></td><td>recursive addition / call</td><td><code>T(n) = T(n-1) + T(n-2) + Theta(1)</code></td><td>Violates Master Theorem: subtractive unequal steps (n-1, n-2), not n/b</td><td><strong>Non-terminating for n != 1 (Theta(phi^n) after fix)</strong></td><td><span class='badge badge-err'>DEFECT (n=2, abort@9)</span></td></tr><tr class=''><td class='nowrap'><strong>F9</strong></td><td>work()</td><td><code>Summation: n + n^2</code></td><td>N/A (sequential dominance)</td><td><strong>Theta(n^2)</strong></td><td>n=16: ops=272, calls=0</td></tr></tbody>
+      </table>
+
+      <div class="proof-box">
+        <strong>Step-by-Step Mathematical Derivations:</strong>
+        <ul>
+          <li><strong>F1:</strong> &sum;<sub>i=1..n</sub> i = n(n+1)/2 = <strong>&Theta;(n<sup>2</sup>)</strong>. &nbsp;|&nbsp; <strong>F2:</strong> Inner sum halves geometrically: &sum;<sub>k=0..&lfloor;log<sub>2</sub> n&rfloor;</sub> &lfloor;n/2<sup>k</sup>&rfloor; &lt; 2n = <strong>&Theta;(n)</strong>. &nbsp;|&nbsp; <strong>F3:</strong> Outer loop doubles (&lfloor;log<sub>2</sub> n&rfloor; + 1 iterations), inner loops <em>n</em> &rArr; <strong>&Theta;(n log n)</strong>.</li>
+          <li><strong>F4:</strong> <code>T(n) = 2T(n/2) + &Theta;(n)</code> &rArr; <strong>Master Theorem Case 2</strong> (<em>a=2, b=2, f(n)=n=&Theta;(n<sup>log<sub>2</sub> 2</sup>)</em>) &rArr; <strong>&Theta;(n log n)</strong>.</li>
+          <li><strong>F6:</strong> <code>T(n) = T(n/3) + &Theta;(n<sup>2</sup>)</code> &rArr; <strong>Master Theorem Case 3</strong> (<em>a=1, b=3, n<sup>0</sup>=1, f(n)=n<sup>2</sup>=&Omega;(n<sup>0+&epsilon;</sup>)</em>, regularity: <em>(n/3)<sup>2</sup> = n<sup>2</sup>/9 &le; c&middot;n<sup>2</sup></em> with <em>c=1/9&lt;1</em>) &rArr; <strong>&Theta;(n<sup>2</sup>)</strong>.</li>
+          <li><strong>F9:</strong> Sequential dominance: <em>&Theta;(n) + &Theta;(n<sup>2</sup>) = <strong>&Theta;(n<sup>2</sup>)</strong></em>.</li>
+          <li><strong>Master Theorem Violations (F5 &amp; F8):</strong> Master Theorem strictly governs divide-and-conquer recurrences <code>T(n) = aT(n/b) + f(n)</code>. <strong>F5</strong> (<code>2T(n&minus;1)</code>) and <strong>F8</strong> (<code>T(n&minus;1) + T(n&minus;2)</code>) shrink input sizes <em>subtractively</em> rather than multiplicatively, yielding exponential complexity (&Theta;(2<sup>n</sup>) and &Theta;(&phi;<sup>n</sup>) respectively after repair).</li>
+        </ul>
+      </div>
+
+      <h3 class="task-title">Task 4.2 — Structured Defect &amp; Infinite-Loop Audit Report</h3>
+      <div class='callout-defect'><strong>F7</strong> — <span class='badge badge-err'>Min Fail: n = 1 (all n &gt;= 1)</span> <span class='badge badge-ok'>Patched: Theta(n log n)</span><p style='margin-top:4px'>Loop starts at j = 1 and executes integer division j = j / 2 -&gt; j = 0, so j &lt;= n remains permanently true.</p><pre class='code-block'>for (int i = 1; i &lt;= n; i++) for (int j = 1; j &lt;= n; j = j * 2) work();</pre></div><div class='callout-defect'><strong>F8</strong> — <span class='badge badge-err'>Min Fail: n = 0 (minimal overall) and n = 2 (minimal positive; all n != 1)</span> <span class='badge badge-ok'>Patched: Theta(phi^n) where phi = (1 + sqrt(5)) / 2</span><p style='margin-top:4px'>Base condition if (n == 1) skips n &lt;= 0; k(2) calls k(1) + k(0), sending k(0) into infinite negative recursion.</p><pre class='code-block'>int k(int n) { if (n &lt;= 1) return 1; return k(n - 1) + k(n - 2); }</pre></div><div class='callout-defect'><strong>F5 (Defensive Hardening)</strong> — <span class='badge badge-err'>Min Fail: n = -1 (any negative n)</span> <span class='badge badge-ok'>Patched: Theta(2^n)</span><p style='margin-top:4px'>Base condition if (n == 0) does not stop negative inputs.</p><pre class='code-block'>int g(int n) { if (n &lt;= 0) return 0; return g(n - 1) + g(n - 1); }</pre></div>
+      <div class="callout-pass">
+        <strong>Verified Patched Runs:</strong> <code>F7(1) = 1 op</code>, <code>F7(16) = 80 ops</code> |
+        <code>F8(0) = 1 (1 call)</code>,
+        <code>F8(2) = 2 (3 calls)</code>,
+        <code>F8(10) = 89 (177 calls)</code>.
+      </div>
+
+      <h3 class="task-title">Task 4.3 — Speeding Up the Slowest Fragments (F5 &amp; F8)</h3>
+      <div class="callout-warn">
+        <strong>Measuring F5 and F8 at n = 40 (Timeout + Estimate):</strong>
+        After patching, the slowest fragments are <strong>F5</strong> (&Theta;(2<sup>n</sup>)) and <strong>F8</strong> (&Theta;(&phi;<sup>n</sup>)). At <em>n = 40</em>, F8 makes ~<code>3.31 &times; 10<sup>8</sup></code> calls and runs in ~20.6s in Python. F5 would need <code>2<sup>41</sup> &minus; 1 = 2,199,023,255,551</code> calls, so we measure F5 up to <em>n = 24</em>, get the time per call <em>t<sub>call</sub></em>, stop <em>n = 30, 40</em> at a 2s timeout, and estimate F5(40) (~<strong>54.21 hours</strong>) next to our <strong>&Theta;(1)</strong> version (<code>0.0019 ms</code>).
+      </div>
+      <div class="grid-2">
+        <pre class="code-block">// F5 Optimized: Theta(1) zero invariant
+int g_optimized(int n) {
+  if (n <= 0) return 0;
+  // 2^n * g(0) == 0 algebraically!
+  return 0;
+}</pre>
+        <pre class="code-block">// F8 Optimized: DP O(n) & Matrix O(log n)
+int k_dp(int n) {
+  if (n <= 1) return 1;
+  int a = 1, b = 1;
+  for (int i = 2; i <= n; i++) {
+    int c = a + b; a = b; b = c;
+  }
+  return b;
+}
+// Matrix: [[F(n+1),F(n)],[F(n),F(n-1)]] = [[1, 1], [1, 0]]^n
+// Binary exponentiation takes O(log n).</pre>
+      </div>
+
+      <h4>Fragment F5 Benchmark Table (n = 10..40, Naive vs Optimized)</h4>
+      <table>
+        <thead><tr><th class="num">n</th><th>Naive Status</th><th class="num">2^(n+1)-1 Calls</th><th class="num">Naive Measured / Est.</th><th class="num">Opt &Theta;(1)</th><th class="num">General 2^n &Theta;(log n)</th></tr></thead>
+        <tbody><tr class=''><td class='num'>10</td><td>MEASURED</td><td class='num'>2,047</td><td class='num'>0.242 ms</td><td class='num highlight-row'>0.0006 ms</td><td class='num'>0.0035 ms</td></tr><tr class=''><td class='num'>15</td><td>MEASURED</td><td class='num'>65,535</td><td class='num'>5.536 ms</td><td class='num highlight-row'>0.0011 ms</td><td class='num'>0.0024 ms</td></tr><tr class=''><td class='num'>20</td><td>MEASURED</td><td class='num'>2,097,151</td><td class='num'>182.409 ms</td><td class='num highlight-row'>0.0015 ms</td><td class='num'>0.0027 ms</td></tr><tr class=''><td class='num'>24</td><td>MEASURED</td><td class='num'>33,554,431</td><td class='num'>2977.637 ms</td><td class='num highlight-row'>0.0022 ms</td><td class='num'>0.0032 ms</td></tr><tr class='warn-row'><td class='num'>30</td><td>TIMEOUT (&gt;2.0s)</td><td class='num'>2,147,483,647</td><td class='num'>0.05 hrs (est)</td><td class='num highlight-row'>0.0027 ms</td><td class='num'>0.0038 ms</td></tr><tr class='warn-row'><td class='num'>40</td><td>TIMEOUT (&gt;2.0s)</td><td class='num'>2,199,023,255,551</td><td class='num'>54.21 hrs (est)</td><td class='num highlight-row'>0.0019 ms</td><td class='num'>0.0046 ms</td></tr></tbody>
+      </table>
+
+      <h4>Fragment F8 Benchmark Table (n = 10..40, Naive &Theta;(&phi;^n) vs DP &Theta;(n) vs Matrix &Theta;(log n))</h4>
+      <table>
+        <thead><tr><th class="num">n</th><th class="num">F8(n) Value</th><th class="num">Naive Calls</th><th class="num">Naive Measured</th><th class="num">Iterative DP &Theta;(n)</th><th class="num">2&times;2 Matrix &Theta;(log n)</th></tr></thead>
+        <tbody><tr><td class='num'>10</td><td class='num'>89</td><td class='num'>177</td><td class='num'>0.016 ms</td><td class='num highlight-row'>9 ops / 0.0067 ms</td><td class='num highlight-row'>40 ops / 0.0083 ms</td></tr><tr><td class='num'>20</td><td class='num'>10,946</td><td class='num'>21,891</td><td class='num'>1.649 ms</td><td class='num highlight-row'>19 ops / 0.0023 ms</td><td class='num highlight-row'>48 ops / 0.0046 ms</td></tr><tr><td class='num'>30</td><td class='num'>1,346,269</td><td class='num'>2,692,537</td><td class='num'>164.511 ms</td><td class='num highlight-row'>29 ops / 0.0048 ms</td><td class='num highlight-row'>64 ops / 0.0081 ms</td></tr><tr><td class='num'>40</td><td class='num'>165,580,141</td><td class='num'>331,160,281</td><td class='num'>20559.646 ms</td><td class='num highlight-row'>39 ops / 0.0078 ms</td><td class='num highlight-row'>56 ops / 0.0086 ms</td></tr></tbody>
+      </table>
+      
+    <figure class="chart-card">
+      <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 245" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 4.3: Slowest Fragments — Calls (Measured/Est.) vs Matrix Opt">
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 4.3: Slowest Fragments — Calls (Measured/Est.) vs Matrix Opt</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">F5(40) ~ 2.20T calls (~54.21h est.); F8(40) = 331.2M calls vs 56 Matrix ops</text>
+<rect x="16.0" y="44" width="9" height="9" rx="2" fill="#E11D48"/><text x="29.0" y="52" font-size="9.8" font-weight="600" fill="#334155">F5 Unopt (2^n)</text><rect x="128.0" y="44" width="9" height="9" rx="2" fill="#0284C7"/><text x="141.0" y="52" font-size="9.8" font-weight="600" fill="#334155">F8 Matrix O(log n)</text>
+<line x1="72" y1="209.0" x2="638" y2="209.0" stroke="#94A3B8"/>
+<text x="64" y="212.0" text-anchor="end" font-size="9.5" fill="#475569">10^0.0</text>
+<line x1="72" y1="136.5" x2="638" y2="136.5" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="139.5" text-anchor="end" font-size="9.5" fill="#475569">10^7.1</text>
+<line x1="72" y1="64.0" x2="638" y2="64.0" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="64" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">10^14.2</text>
+<rect x="98.8" y="175.2" width="42.0" height="33.8" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="119.8" y="171.2" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">2,047</text>
+<rect x="144.8" y="192.7" width="42.0" height="16.3" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="165.8" y="188.7" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">40 ops</text>
+<text x="142.8" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n=10 (F5 vs F8)</text>
+<rect x="240.2" y="144.4" width="42.0" height="64.6" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="261.2" y="140.4" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">2.1M</text>
+<rect x="286.2" y="191.8" width="42.0" height="17.2" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="307.2" y="187.8" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">48 ops</text>
+<text x="284.2" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n=20 (F5 vs F8)</text>
+<rect x="381.8" y="113.7" width="42.0" height="95.3" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="402.8" y="109.7" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">2147.5M</text>
+<rect x="427.8" y="190.5" width="42.0" height="18.5" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="448.8" y="186.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">64 ops</text>
+<text x="425.8" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n=30 (F5 vs F8)</text>
+<rect x="523.2" y="82.9" width="42.0" height="126.1" rx="3" fill="#E11D48" fill-opacity="0.9"/>
+<text x="544.2" y="78.9" text-anchor="middle" font-size="9" font-weight="700" fill="#E11D48">2.20T</text>
+<rect x="569.2" y="191.1" width="42.0" height="17.9" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+<text x="590.2" y="187.1" text-anchor="middle" font-size="9" font-weight="700" fill="#0284C7">56 ops</text>
+<text x="567.2" y="233" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">n=40 (F5 vs F8)</text>
+<text x="12" y="136.5" font-size="9" font-weight="700" fill="#64748B" transform="rotate(-90 12 136.5)" text-anchor="middle">log10(Calls / Ops)</text>
+</svg></div>
+      <figcaption>Measured and estimated runtimes for F5 and F8 across n=10..40 (Task 4.3).</figcaption>
+    </figure>
+    
+    </section>
+    
+  </main>
+  <script>
+    if (window.location.search.indexOf("embed=1") !== -1) {
+      document.body.classList.add("embedded-view");
+    }
+  </script>
+</body>
+</html>

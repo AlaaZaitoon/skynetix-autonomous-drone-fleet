@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="76" viewBox="0 0 320 76" fill="none" role="img" aria-label="SkyNetix Autonomous Drone Fleet Logo">
+  <rect x="1" y="1" width="318" height="74" rx="14" fill="#FFFFFF" stroke="#E4E1D8" stroke-width="1.5" />
+  <g transform="translate(8, 6)">
+    <rect x="2" y="2" width="60" height="60" rx="15" fill="#FAF9F5" stroke="#DEDAD0" stroke-width="2" />
+    <circle cx="32" cy="32" r="23" stroke="#E4E1D8" stroke-width="1.2" stroke-dasharray="3 3" />
+    <line x1="17" y1="17" x2="47" y2="47" stroke="#1C2024" stroke-width="3.2" stroke-linecap="round" />
+    <line x1="47" y1="17" x2="17" y2="47" stroke="#1C2024" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="16.5" cy="16.5" r="8.5" fill="#E7F2EE" stroke="#3A7D6B" stroke-width="1.5" stroke-dasharray="14 5" />
+    <circle cx="16.5" cy="16.5" r="3.4" fill="#3A7D6B" />
+    <circle cx="47.5" cy="16.5" r="8.5" fill="#F9F0E1" stroke="#C07D28" stroke-width="1.5" stroke-dasharray="14 5" />
+    <circle cx="47.5" cy="16.5" r="3.4" fill="#C07D28" />
+    <circle cx="16.5" cy="47.5" r="8.5" fill="#F0ECF6" stroke="#6F5891" stroke-width="1.5" stroke-dasharray="14 5" />
+    <circle cx="16.5" cy="47.5" r="3.4" fill="#6F5891" />
+    <circle cx="47.5" cy="47.5" r="8.5" fill="#FAECEB" stroke="#BE5450" stroke-width="1.5" stroke-dasharray="14 5" />
+    <circle cx="47.5" cy="47.5" r="3.4" fill="#BE5450" />
+    <path d="M32 18.5 L40 26.5 L40 37.5 L32 45.5 L24 37.5 L24 26.5 Z" fill="#1C2024" stroke="#FFFFFF" stroke-width="1.4" />
+    <path d="M28.2 32 L32 26.2 L35.8 32" stroke="#FAF9F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="32" cy="36.8" r="2.1" fill="#3A7D6B" />
+  </g>
+  <text x="86" y="34" fill="#1C2024" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1.2">SKYNETIX</text>
+  <text x="87" y="51" fill="#5A626A" font-family="Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="0.8">AUTONOMOUS DRONE FLEET</text>
+  <rect x="87" y="59" width="44" height="3" rx="1.5" fill="#3A7D6B" />
+  <rect x="135" y="59" width="44" height="3" rx="1.5" fill="#C07D28" />
+  <rect x="183" y="59" width="44" height="3" rx="1.5" fill="#6F5891" />
+  <rect x="231" y="59" width="44" height="3" rx="1.5" fill="#BE5450" />
+</svg>

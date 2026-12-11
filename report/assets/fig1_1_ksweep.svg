@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="100%" style="max-width:660px;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;font-family:Segoe UI,Arial,sans-serif" role="img" aria-label="Figure 1.1: Nearly-Sorted Input Sweep (n = 100)">
+<defs>
+<linearGradient id="fig1_1-grad-0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D97706" stop-opacity="0.16"/><stop offset="100%" stop-color="#D97706" stop-opacity="0.01"/></linearGradient>
+<linearGradient id="fig1_1-grad-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284C7" stop-opacity="0.16"/><stop offset="100%" stop-color="#0284C7" stop-opacity="0.01"/></linearGradient>
+<linearGradient id="fig1_1-grad-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="0.16"/><stop offset="100%" stop-color="#059669" stop-opacity="0.01"/></linearGradient>
+</defs>
+<text x="16" y="20" font-size="12" font-weight="700" fill="#0F172A">Figure 1.1: Nearly-Sorted Input Sweep (n = 100)</text>
+<text x="16" y="34" font-size="9.8" fill="#475569">Adaptive Hybrid matches Insertion at low k and switches to Merge when unsorted</text>
+<circle cx="22.0" cy="49" r="4" fill="#D97706"/><text x="30.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">Insertion</text>
+<circle cx="102.0" cy="49" r="4" fill="#0284C7"/><text x="110.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">Merge</text>
+<circle cx="158.0" cy="49" r="4" fill="#059669"/><text x="166.0" y="52.5" font-size="9.8" font-weight="600" fill="#334155">Adaptive</text>
+<line x1="68" y1="222.0" x2="636" y2="222.0" stroke="#94A3B8" stroke-width="1"/>
+<text x="60" y="225.0" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+<line x1="68" y1="182.5" x2="636" y2="182.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="185.5" text-anchor="end" font-size="9.5" fill="#475569">562.24</text>
+<line x1="68" y1="143.0" x2="636" y2="143.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="146.0" text-anchor="end" font-size="9.5" fill="#475569">1.1k</text>
+<line x1="68" y1="103.5" x2="636" y2="103.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="106.5" text-anchor="end" font-size="9.5" fill="#475569">1.7k</text>
+<line x1="68" y1="64.0" x2="636" y2="64.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="60" y="67.0" text-anchor="end" font-size="9.5" fill="#475569">2.2k</text>
+<line x1="68.0" y1="222" x2="68.0" y2="226" stroke="#94A3B8"/>
+<text x="68.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=0</text>
+<line x1="181.6" y1="222" x2="181.6" y2="226" stroke="#94A3B8"/>
+<text x="181.6" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=2</text>
+<line x1="295.2" y1="222" x2="295.2" y2="226" stroke="#94A3B8"/>
+<text x="295.2" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=5</text>
+<line x1="408.8" y1="222" x2="408.8" y2="226" stroke="#94A3B8"/>
+<text x="408.8" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=10</text>
+<line x1="522.4" y1="222" x2="522.4" y2="226" stroke="#94A3B8"/>
+<text x="522.4" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=25</text>
+<line x1="636.0" y1="222" x2="636.0" y2="226" stroke="#94A3B8"/>
+<text x="636.0" y="244" text-anchor="middle" font-size="9.5" fill="#334155">k=50</text>
+<path d="M68.0,215.0 L181.6,201.8 L295.2,197.1 L408.8,174.4 L522.4,117.9 L636.0,80.9 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig1_1-grad-0)"/>
+<path d="M68.0,215.0 L181.6,201.8 L295.2,197.1 L408.8,174.4 L522.4,117.9 L636.0,80.9" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="215.0" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=0): 99 Comparisons</title></circle>
+<circle cx="181.6" cy="201.8" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=2): 287 Comparisons</title></circle>
+<circle cx="295.2" cy="197.1" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=5): 354 Comparisons</title></circle>
+<circle cx="408.8" cy="174.4" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=10): 677 Comparisons</title></circle>
+<circle cx="522.4" cy="117.9" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=25): 1.5k Comparisons</title></circle>
+<circle cx="636.0" cy="80.9" r="3.4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"><title>Insertion (Displaced Elements (k)=50): 2.0k Comparisons</title></circle>
+<path d="M68.0,199.8 L181.6,193.4 L295.2,190.5 L408.8,189.5 L522.4,185.3 L636.0,184.9 L636.0,222.0 L68.0,222.0 Z" fill="url(#fig1_1-grad-1)"/>
+<path d="M68.0,199.8 L181.6,193.4 L295.2,190.5 L408.8,189.5 L522.4,185.3 L636.0,184.9" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="199.8" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=0): 316 Comparisons</title></circle>
+<circle cx="181.6" cy="193.4" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=2): 407 Comparisons</title></circle>
+<circle cx="295.2" cy="190.5" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=5): 448 Comparisons</title></circle>
+<circle cx="408.8" cy="189.5" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=10): 463 Comparisons</title></circle>
+<circle cx="522.4" cy="185.3" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=25): 522 Comparisons</title></circle>
+<circle cx="636.0" cy="184.9" r="3.4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"><title>Merge (Displaced Elements (k)=50): 528 Comparisons</title></circle>
+<path d="M68.0,215.0 L181.6,194.9 L295.2,190.2 L408.8,185.0 L522.4,176.3 L636.0,173.1" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="68.0" cy="215.0" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=0): 99 Comparisons</title></circle>
+<circle cx="181.6" cy="194.9" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=2): 386 Comparisons</title></circle>
+<circle cx="295.2" cy="190.2" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=5): 453 Comparisons</title></circle>
+<circle cx="408.8" cy="185.0" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=10): 526 Comparisons</title></circle>
+<circle cx="522.4" cy="176.3" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=25): 650 Comparisons</title></circle>
+<circle cx="636.0" cy="173.1" r="3.4" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"><title>Adaptive (Displaced Elements (k)=50): 696 Comparisons</title></circle>
+<text x="74" y="75" font-size="9" font-weight="700" fill="#64748B">COMPARISONS</text>
+<text x="352.0" y="257" text-anchor="middle" font-size="9" font-weight="600" fill="#64748B">Displaced Elements (k)</text>
+</svg>
