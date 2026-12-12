@@ -87,11 +87,13 @@ function RunwayMergeStage({ state }: { state: Task14State }) {
       <div className="rounded-xl border border-[#E5E2D9] bg-[#FAF9F5] p-3">
         <div className="mb-1.5 flex items-center justify-between text-[11px] font-mono text-[#5A626A]">
           <span className="font-medium text-[#1C2024]">Master Array (n = {state.master.length})</span>
-          <span className="tabular-nums text-[#29464F]">i = {state.ptrMaster}</span>
+          {state.strategy === "two_pointer" && (
+            <span className="tabular-nums text-[#29464F]">i = {state.ptrMaster}</span>
+          )}
         </div>
         <div className="flex flex-wrap gap-1.5">
           {state.master.map((val, idx) => {
-            const isPtr = state.activeMasterIdx === idx;
+            const isPtr = state.strategy === "two_pointer" && state.activeMasterIdx === idx;
             const consumed = state.strategy === "two_pointer" && idx < state.ptrMaster;
             return (
               <div
@@ -169,13 +171,26 @@ function RunwayMergeStage({ state }: { state: Task14State }) {
       {/* Merged / Working Output Deck */}
       <div className="rounded-xl border border-[#B7D7CD] bg-[#F2F8F5] p-3">
         <div className="mb-1.5 flex items-center justify-between text-[11px] font-mono font-medium text-[#1F5143]">
-          <span className="inline-flex items-center gap-1">
+          <span className="inline-flex items-center gap-1.5">
             <MoveRight className="h-3.5 w-3.5" aria-hidden="true" />
             {state.strategy === "binary_insert_shift"
               ? "Working Array (shifts in ochre)"
-              : "Merged Output"}
+              : state.strategy === "append_resort"
+                ? "Combined Array (Merge Sort)"
+                : "Merged Output"}
+            {state.strategy === "append_resort" && state.activeRange && (
+              <span className="rounded bg-[#E7F2EE] px-1.5 py-0.5 text-[10px] text-[#1F5143] tabular-nums">
+                [{state.activeRange[0]}..{state.activeRange[1]}]
+                {state.mergeMid !== null && state.mergeMid !== undefined
+                  ? ` | mid=${state.mergeMid}`
+                  : ""}
+              </span>
+            )}
           </span>
           <span className="tabular-nums">
+            {state.strategy === "binary_insert_shift" && state.activeMasterIdx !== null && (
+              <span className="mr-2 text-[#29464F]">pos = {state.activeMasterIdx} |</span>
+            )}
             {(state.strategy === "binary_insert_shift"
               ? state.workingInsertArr
               : state.merged
@@ -205,18 +220,52 @@ function RunwayMergeStage({ state }: { state: Task14State }) {
                 const isInsertedSlot =
                   state.strategy === "binary_insert_shift" &&
                   state.activeMasterIdx === idx;
+                const inMergeWindow =
+                  state.strategy !== "append_resort" ||
+                  !state.activeRange ||
+                  (idx >= state.activeRange[0] && idx <= state.activeRange[1]);
+                const isSplitLeft =
+                  state.strategy === "append_resort" &&
+                  state.mergeMid !== null &&
+                  state.mergeMid !== undefined &&
+                  inMergeWindow &&
+                  idx <= state.mergeMid;
+                const isSplitRight =
+                  state.strategy === "append_resort" &&
+                  state.mergeMid !== null &&
+                  state.mergeMid !== undefined &&
+                  inMergeWindow &&
+                  idx > state.mergeMid;
                 return (
                   <div
                     key={`out-${idx}-${val}`}
-                    className={`min-w-[42px] rounded-lg border px-2 py-1.5 text-center font-mono text-xs font-bold tabular-nums transition-colors ${
-                      isInsertedSlot
-                        ? "border-[#4D707A] bg-[#EAF0F2] text-[#29464F] shadow-sm"
-                        : isShifted
-                          ? "border-[#C07D28] bg-[#F9F0E1] text-[#78490E]"
-                          : "border-[#B7D7CD] bg-white text-[#1F5143]"
-                    }`}
+                    className="flex flex-col items-center gap-0.5"
                   >
-                    {val}
+                    {state.strategy === "binary_insert_shift" && (
+                      <span
+                        className={`h-3 font-mono text-[9px] font-bold tabular-nums ${
+                          isInsertedSlot ? "text-[#29464F]" : "text-transparent select-none"
+                        }`}
+                        aria-hidden={!isInsertedSlot}
+                      >
+                        ▼ pos={idx}
+                      </span>
+                    )}
+                    <div
+                      className={`min-w-[42px] rounded-lg border px-2 py-1.5 text-center font-mono text-xs font-bold tabular-nums transition-colors ${
+                        isInsertedSlot
+                          ? "border-[#4D707A] bg-[#EAF0F2] text-[#29464F] shadow-sm"
+                          : isSplitLeft
+                            ? "border-[#4D707A] bg-[#EAF0F2] text-[#29464F]"
+                            : isSplitRight
+                              ? "border-[#6F5891] bg-[#F0ECF6] text-[#463464]"
+                              : isShifted
+                                ? "border-[#C07D28] bg-[#F9F0E1] text-[#78490E]"
+                                : "border-[#B7D7CD] bg-white text-[#1F5143]"
+                      } ${inMergeWindow ? "opacity-100" : "opacity-40"}`}
+                    >
+                      {val}
+                    </div>
                   </div>
                 );
               })}

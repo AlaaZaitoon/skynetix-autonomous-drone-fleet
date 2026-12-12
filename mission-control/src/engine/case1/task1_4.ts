@@ -10,6 +10,8 @@ export interface Task14State {
   activeMasterIdx: number | null;
   activeBatchIdx: number | null;
   shiftedIndices: number[];
+  activeRange?: [number, number] | null;
+  mergeMid?: number | null;
   strategy: string;
 }
 
@@ -95,6 +97,8 @@ export function generateTask14Trace(
         activeMasterIdx: snap.activeMasterIdx,
         activeBatchIdx: snap.activeBatchIdx,
         shiftedIndices: [...snap.shiftedIndices],
+        activeRange: snap.activeRange ?? null,
+        mergeMid: snap.mergeMid ?? null,
         strategy: algorithm,
       },
     });
@@ -193,6 +197,23 @@ export function generateTask14Trace(
       counters.recursiveCalls += 1;
       if (low >= high) return;
       const mid = Math.floor((low + high) / 2);
+      push(
+        "recurse",
+        3,
+        `Splitting [${low}..${high}] into left [${low}..${mid}] and right [${mid + 1}..${high}].`,
+        "tick",
+        {
+          merged: combined,
+          workingInsertArr: combined,
+          ptrMaster: master.length,
+          ptrBatch: batch.length,
+          activeMasterIdx: null,
+          activeBatchIdx: null,
+          shiftedIndices: [],
+          activeRange: [low, high],
+          mergeMid: mid,
+        }
+      );
       mergeSortRange(low, mid);
       mergeSortRange(mid + 1, high);
       const left = combined.slice(low, mid + 1);
@@ -202,22 +223,52 @@ export function generateTask14Trace(
       let k = low;
       while (i < left.length && j < right.length) {
         counters.comparisons += 1;
-        if (left[i] <= right[j]) combined[k++] = left[i++];
-        else combined[k++] = right[j++];
+        const takeLeft = left[i] <= right[j];
+        const rightPos = k + (left.length - i);
+        push(
+          "compare",
+          3,
+          `Merging [${low}..${high}]: compare ${left[i]} vs ${right[j]} -> pick ${
+            takeLeft ? left[i] : right[j]
+          }.`,
+          "compare",
+          {
+            merged: combined,
+            workingInsertArr: combined,
+            ptrMaster: master.length,
+            ptrBatch: batch.length,
+            activeMasterIdx: null,
+            activeBatchIdx: null,
+            shiftedIndices: [k, rightPos],
+            activeRange: [low, high],
+            mergeMid: null,
+          }
+        );
+        if (takeLeft) {
+          i++;
+          k++;
+        } else {
+          const [picked] = combined.splice(rightPos, 1);
+          combined.splice(k, 0, picked);
+          j++;
+          k++;
+        }
         counters.shifts += 1;
       }
       while (i < left.length) {
-        combined[k++] = left[i++];
+        i++;
+        k++;
         counters.shifts += 1;
       }
       while (j < right.length) {
-        combined[k++] = right[j++];
+        j++;
+        k++;
         counters.shifts += 1;
       }
       push(
         "shift",
         3,
-        `Re-sorted window [${low}..${high}] during full array Merge Sort.`,
+        `Merged [${low}..${high}] -> [${combined.slice(low, high + 1).join(", ")}].`,
         "swap",
         {
           merged: combined,
@@ -226,7 +277,9 @@ export function generateTask14Trace(
           ptrBatch: batch.length,
           activeMasterIdx: null,
           activeBatchIdx: null,
-          shiftedIndices: [],
+          shiftedIndices: Array.from({ length: high - low + 1 }, (_, idx) => low + idx),
+          activeRange: [low, high],
+          mergeMid: null,
         }
       );
     };
