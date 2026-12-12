@@ -74,7 +74,11 @@ export function Task42Arena() {
       <button
         type="button"
         onClick={() => {
-          setPrimaryAlg((m) => (m === "original" ? "patched" : "original"));
+          const nextPrimary = primaryAlg === "original" ? "patched" : "original";
+          setPrimaryAlg(nextPrimary);
+          if (vsMode) {
+            setSecondaryAlg(nextPrimary === "patched" ? "original" : "patched");
+          }
           playback.reset();
         }}
         className={`ml-auto inline-flex min-h-8 items-center gap-1.5 rounded-xl border px-3 py-1 text-[11px] font-bold touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A7D6B] ${

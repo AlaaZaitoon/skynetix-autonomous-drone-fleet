@@ -212,6 +212,27 @@ export function generateFragmentTrace(
         ? meta.optimizedTheta
         : meta.tightTheta;
 
+  let masterTheoremVerdict = meta.masterTheoremVerdict;
+  if (fragmentId === "F7" && variant === "patched") {
+    masterTheoremVerdict =
+      "Patched geometric stride (j *= 2): inner loop finishes in ⌊log2 n⌋ + 1 steps → Θ(n log n).";
+  } else if (fragmentId === "F8" && variant === "patched") {
+    masterTheoremVerdict =
+      "Patched base check (n <= 1): stops negative recursion cleanly; overlapping calls keep Θ(φ^n).";
+  } else if (fragmentId === "F8" && variant === "optimized_dp") {
+    masterTheoremVerdict =
+      "Iterative bottom-up DP: caches prev1/prev2 to cut exponential calls to n - 1 additions Θ(n).";
+  } else if (fragmentId === "F8" && variant === "optimized_matrix") {
+    masterTheoremVerdict =
+      "2×2 Matrix exponentiation: binary squaring computes F_{n+1} in ⌊log2 n⌋ + 1 steps Θ(log n).";
+  } else if (fragmentId === "F5" && variant === "patched") {
+    masterTheoremVerdict =
+      "Hardened base guard (n <= 0): terminates safely on negative n; unoptimized recursion stays Θ(2^n).";
+  } else if (fragmentId === "F5" && variant === "optimized_o1") {
+    masterTheoremVerdict =
+      "Algebraic reduction g(0) = 0 ⇒ 2^n · g(0) = 0: collapses Θ(2^n) recursion to constant Θ(1).";
+  }
+
   const steps: TraceStep<Case4State>[] = [];
   const counters: StepCounters = {
     comparisons: 0,
@@ -254,7 +275,7 @@ export function generateFragmentTrace(
         defectReason,
         returnValue,
         tightTheta,
-        masterTheoremVerdict: meta.masterTheoremVerdict,
+        masterTheoremVerdict,
         matrixState: matrixState
           ? [
               [...matrixState[0]] as [number, number],

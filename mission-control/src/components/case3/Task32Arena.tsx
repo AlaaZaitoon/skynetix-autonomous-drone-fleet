@@ -69,7 +69,7 @@ function ThermalWearStage({ state }: { state: Task32State }) {
                 return (
                   <motion.div
                     key={mod}
-                    layout
+                    layout="position"
                     transition={{ type: "spring", stiffness: 360, damping: 28 }}
                     style={{ width: `${widthPct}%` }}
                     className={`relative flex h-6 items-center justify-between rounded border px-1.5 font-mono text-[10px] font-bold tabular-nums transition-colors ${thermalClasses(

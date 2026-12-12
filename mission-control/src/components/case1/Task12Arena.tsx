@@ -208,8 +208,8 @@ function EchoRadarStage({
 
               return (
                 <motion.div
-                  key={`${pkt.idx}-${idx}`}
-                  layout
+                  key={pkt.idx}
+                  layout="position"
                   transition={{ type: "spring", stiffness: 360, damping: 28 }}
                   className={`flex flex-col items-center justify-center rounded-xl border px-1 py-2.5 transition-colors ${tone}`}
                 >

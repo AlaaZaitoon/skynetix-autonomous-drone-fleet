@@ -107,7 +107,7 @@ function MagneticCraneStage({ state }: { state: Task31State }) {
                     return (
                       <motion.div
                         key={mod}
-                        layout
+                        layout="position"
                         transition={{ type: "spring", stiffness: 360, damping: 28 }}
                         style={{ width: `${widthPct}%` }}
                         className={`relative flex h-7 items-center justify-center rounded-md border font-mono text-[11px] font-bold tabular-nums ${

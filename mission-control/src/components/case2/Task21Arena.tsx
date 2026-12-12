@@ -159,7 +159,7 @@ function CargoScaleStage({
           return (
             <motion.div
               key={item.id}
-              layout
+              layout="position"
               className={`relative overflow-hidden rounded-xl border p-3 transition-colors ${tone}`}
             >
               {/* Liquid fill level indicator for divisible tanks / partial fills */}

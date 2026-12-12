@@ -30,7 +30,11 @@ export function ReactorCoreVisual({ state }: { state: Case4State }) {
   const statusBadge = isFault
     ? "Infinite Loop"
     : state.stepCapReached && isWarn
-      ? "Capped (n=7 / n=10)"
+      ? state.fragmentId === "F5"
+        ? "Capped at n=7"
+        : state.fragmentId === "F8"
+          ? "Capped at n=10"
+          : "Capped"
       : isOpt
         ? "Optimized"
         : isWarn

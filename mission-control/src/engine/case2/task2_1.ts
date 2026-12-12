@@ -214,17 +214,20 @@ export function generateTask21Trace(
     let bestMask = 0;
     let bestDivLoad: Array<{ id: string; w: number; v: number; frac: number }> = [];
 
-    const totalSubsets = 1 << Math.min(5, indiv.length);
+    const indivCount = Math.min(5, indiv.length);
+    const totalSubsets = 1 << indivCount;
     for (let mask = 0; mask < totalSubsets; mask++) {
       counters.workOps += 1;
       let wSum = 0;
       let vSum = 0;
       const chosenIds: string[] = [];
-      for (let b = 0; b < indiv.length; b++) {
+      let firstChosenId: string | null = null;
+      for (let b = 0; b < indivCount; b++) {
         if (mask & (1 << b)) {
           wSum += indiv[b].weight;
           vSum += indiv[b].value;
           chosenIds.push(indiv[b].name);
+          if (!firstChosenId) firstChosenId = indiv[b].id;
         }
       }
       if (wSum > capacity) {
@@ -233,7 +236,7 @@ export function generateTask21Trace(
           2,
           `Subset [${chosenIds.join(" + ")}] weighs ${wSum} kg > ${capacity} kg -> OVERLOAD.`,
           "alarm",
-          indiv[0]?.id ?? null,
+          firstChosenId,
           true
         );
         continue;
@@ -261,7 +264,7 @@ export function generateTask21Trace(
     queue.forEach((q) => {
       q.status = "unused";
     });
-    for (let b = 0; b < indiv.length; b++) {
+    for (let b = 0; b < indivCount; b++) {
       const target = queue.find((q) => q.id === indiv[b].id)!;
       if (bestMask & (1 << b)) {
         target.status = "loaded";

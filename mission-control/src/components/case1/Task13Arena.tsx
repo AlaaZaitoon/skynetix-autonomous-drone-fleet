@@ -149,7 +149,7 @@ function AirspaceTunnelStage({
               return (
                 <motion.div
                   key={`${idx}-${sectorId}`}
-                  layout
+                  layout="position"
                   className={`relative flex flex-col items-center rounded-xl border px-1.5 py-2 transition-opacity ${tone} ${
                     eliminated && !isFound ? "opacity-45" : "opacity-100"
                   }`}

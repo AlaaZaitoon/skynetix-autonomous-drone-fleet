@@ -155,12 +155,13 @@ export function generateTask34Trace(
       counters.comparisons += 1;
       counters.workOps += 1;
       const v = readings[i];
+      const prevMin = minV;
       if (v < minV) minV = v;
       runningMin = minV;
       push(
         "compare",
         3,
-        `Pass 1 (Min): reading[${i}]=${v} vs current min=${minV}.`,
+        `Pass 1 (Min): reading[${i}]=${v} vs prev min=${prevMin} -> min=${minV}.`,
         "compare",
         [i],
         [0, i],
@@ -174,12 +175,13 @@ export function generateTask34Trace(
       counters.comparisons += 1;
       counters.workOps += 1;
       const v = readings[i];
+      const prevMax = maxV;
       if (v > maxV) maxV = v;
       runningMax = maxV;
       push(
         "compare",
         5,
-        `Pass 2 (Max): reading[${i}]=${v} vs current max=${maxV}.`,
+        `Pass 2 (Max): reading[${i}]=${v} vs prev max=${prevMax} -> max=${maxV}.`,
         "compare",
         [i],
         [0, i],
