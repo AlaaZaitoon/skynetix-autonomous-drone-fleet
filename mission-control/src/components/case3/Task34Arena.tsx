@@ -16,8 +16,8 @@ import { useBenchmarkData } from "@/hooks/useBenchmarkData";
 import { useTimeTravel } from "@/hooks/useTimeTravel";
 
 const ALGORITHMS: AlgorithmOption[] = [
-  { id: "divide_conquer", label: "Divide & Conquer Tournament (3n/2 - 2)" },
-  { id: "sequential_scan", label: "Two Sequential Scans (2n - 2)" },
+  { id: "sequential_scan", label: "Method A: Two Sequential Scans (2n - 2)" },
+  { id: "divide_conquer", label: "Method B: Divide & Conquer Tournament (3n/2 - 2)" },
 ];
 
 type PresetId = "n8" | "n4" | "n16";
@@ -158,9 +158,9 @@ export function Task34Arena() {
   const [customText, setCustomText] = useState("42, -5, 19, 88, 3, 71, 0, 56");
   const [customError, setCustomError] = useState<string | null>(null);
 
-  const [primaryAlg, setPrimaryAlg] = useState<Task34Algorithm>("divide_conquer");
-  const [vsMode, setVsMode] = useState(true);
-  const [secondaryAlg, setSecondaryAlg] = useState<Task34Algorithm>("sequential_scan");
+  const [primaryAlg, setPrimaryAlg] = useState<Task34Algorithm>("sequential_scan");
+  const [vsMode, setVsMode] = useState(false);
+  const [secondaryAlg, setSecondaryAlg] = useState<Task34Algorithm>("divide_conquer");
 
   const primaryRun = useMemo(
     () => generateTask34Trace(readings, primaryAlg),

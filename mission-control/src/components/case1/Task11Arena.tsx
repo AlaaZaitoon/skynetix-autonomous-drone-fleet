@@ -350,9 +350,9 @@ export function Task11Arena() {
   const [customText, setCustomText] = useState("90:3, 40:2, 85:5, 25:5, 60:2, 75:3");
   const [customError, setCustomError] = useState<string | null>(null);
 
-  const [primaryAlg, setPrimaryAlg] = useState<Task11Algorithm>("quick_median3");
+  const [primaryAlg, setPrimaryAlg] = useState<Task11Algorithm>("insertion");
   const [vsMode, setVsMode] = useState(false);
-  const [secondaryAlg, setSecondaryAlg] = useState<Task11Algorithm>("insertion");
+  const [secondaryAlg, setSecondaryAlg] = useState<Task11Algorithm>("merge");
 
   // Interactive 10^8 ops/sec scaling slider inside Proof Drawer
   const [scaleExp, setScaleExp] = useState(6); // 10^2 .. 10^6

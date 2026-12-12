@@ -26,10 +26,10 @@ export function Task41Arena() {
   const task = getTaskCatalog(4, "4-1")!;
   const { data: benchmarks } = useBenchmarkData();
 
-  const [primaryAlg, setPrimaryAlg] = useState<FragmentId>("F4");
+  const [primaryAlg, setPrimaryAlg] = useState<FragmentId>("F1");
   const [nVal, setNVal] = useState<number>(8);
-  const [vsMode, setVsMode] = useState(true);
-  const [secondaryAlg, setSecondaryAlg] = useState<FragmentId>("F6");
+  const [vsMode, setVsMode] = useState(false);
+  const [secondaryAlg, setSecondaryAlg] = useState<FragmentId>("F2");
 
   const primaryRun = useMemo(
     () => generateFragmentTrace(primaryAlg, nVal, "original"),

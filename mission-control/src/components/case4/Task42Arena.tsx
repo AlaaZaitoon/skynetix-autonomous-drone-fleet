@@ -34,7 +34,7 @@ export function Task42Arena() {
 
   const [scenario, setScenario] = useState<ScenarioId>("f7_n1");
   const [primaryAlg, setPrimaryAlg] = useState<"original" | "patched">("original");
-  const [vsMode, setVsMode] = useState(true);
+  const [vsMode, setVsMode] = useState(false);
   const [secondaryAlg, setSecondaryAlg] = useState<"original" | "patched">("patched");
 
   const active = SCENARIOS[scenario];

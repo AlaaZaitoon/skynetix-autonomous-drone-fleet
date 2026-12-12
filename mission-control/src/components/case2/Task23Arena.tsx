@@ -18,8 +18,8 @@ import { useBenchmarkData } from "@/hooks/useBenchmarkData";
 import { useTimeTravel } from "@/hooks/useTimeTravel";
 
 const ALGORITHMS: AlgorithmOption[] = [
-  { id: "dp_table", label: "Dynamic Programming O(nW)" },
   { id: "ratio_greedy", label: "Ratio-Greedy Heuristic (0/1)" },
+  { id: "dp_table", label: "Dynamic Programming O(nW)" },
   { id: "exhaustive_2n", label: "Exhaustive Subset Search O(2^n)" },
 ];
 
@@ -150,9 +150,9 @@ export function Task23Arena() {
   const { data: benchmarks } = useBenchmarkData();
 
   const [presetId, setPresetId] = useState<PresetId>("counterexample_w50");
-  const [primaryAlg, setPrimaryAlg] = useState<Task23Algorithm>("dp_table");
-  const [vsMode, setVsMode] = useState(true);
-  const [secondaryAlg, setSecondaryAlg] = useState<Task23Algorithm>("ratio_greedy");
+  const [primaryAlg, setPrimaryAlg] = useState<Task23Algorithm>("ratio_greedy");
+  const [vsMode, setVsMode] = useState(false);
+  const [secondaryAlg, setSecondaryAlg] = useState<Task23Algorithm>("dp_table");
 
   const activePreset = PRESETS[presetId];
   const primaryRun = useMemo(

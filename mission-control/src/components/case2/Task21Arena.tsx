@@ -218,7 +218,7 @@ export function Task21Arena() {
   const [customError, setCustomError] = useState<string | null>(null);
 
   const [primaryAlg, setPrimaryAlg] = useState<Task21Algorithm>("hand_trace_greedy");
-  const [vsMode, setVsMode] = useState(true);
+  const [vsMode, setVsMode] = useState(false);
   const [secondaryAlg, setSecondaryAlg] = useState<Task21Algorithm>("hand_trace_hybrid");
 
   const primaryRun = useMemo(

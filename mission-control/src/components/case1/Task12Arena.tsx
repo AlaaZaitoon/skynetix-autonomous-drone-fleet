@@ -247,7 +247,7 @@ export function Task12Arena() {
   const [chartMetric, setChartMetric] = useState<"time" | "comparisons">("time");
 
   const [primaryAlg, setPrimaryAlg] = useState<Task12Algorithm>("bruteforce");
-  const [vsMode, setVsMode] = useState(true);
+  const [vsMode, setVsMode] = useState(false);
   const [secondaryAlg, setSecondaryAlg] = useState<Task12Algorithm>("sort_scan");
 
   const primaryRun = useMemo(

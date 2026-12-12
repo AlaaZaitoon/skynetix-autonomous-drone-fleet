@@ -18,8 +18,8 @@ import { useBenchmarkData } from "@/hooks/useBenchmarkData";
 import { useTimeTravel } from "@/hooks/useTimeTravel";
 
 const ALGORITHMS: AlgorithmOption[] = [
-  { id: "exact_3n", label: "Exhaustive 3^n Squadron Search" },
   { id: "sequential_greedy", label: "Sequential Greedy (D1 then D2)" },
+  { id: "exact_3n", label: "Exhaustive 3^n Squadron Search" },
   { id: "upper_bound", label: "Combined (W1 + W2) Upper Bound" },
 ];
 
@@ -187,9 +187,9 @@ export function Task24Arena() {
   const { data: benchmarks } = useBenchmarkData();
 
   const [presetId, setPresetId] = useState<PresetId>("failing_4");
-  const [primaryAlg, setPrimaryAlg] = useState<Task24Algorithm>("exact_3n");
-  const [vsMode, setVsMode] = useState(true);
-  const [secondaryAlg, setSecondaryAlg] = useState<Task24Algorithm>("sequential_greedy");
+  const [primaryAlg, setPrimaryAlg] = useState<Task24Algorithm>("sequential_greedy");
+  const [vsMode, setVsMode] = useState(false);
+  const [secondaryAlg, setSecondaryAlg] = useState<Task24Algorithm>("exact_3n");
 
   const active = PRESETS[presetId];
   const primaryRun = useMemo(

@@ -245,9 +245,9 @@ export function Task13Arena() {
   const [customTargetText, setCustomTargetText] = useState("710");
   const [customError, setCustomError] = useState<string | null>(null);
 
-  const [primaryAlg, setPrimaryAlg] = useState<Task13Algorithm>("binary_recursive");
-  const [vsMode, setVsMode] = useState(true);
-  const [secondaryAlg, setSecondaryAlg] = useState<Task13Algorithm>("linear");
+  const [primaryAlg, setPrimaryAlg] = useState<Task13Algorithm>("linear");
+  const [vsMode, setVsMode] = useState(false);
+  const [secondaryAlg, setSecondaryAlg] = useState<Task13Algorithm>("binary_recursive");
 
   const primaryRun = useMemo(
     () => generateTask13Trace(arr, target, primaryAlg),

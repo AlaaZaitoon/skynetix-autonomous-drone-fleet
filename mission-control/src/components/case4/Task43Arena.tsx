@@ -18,11 +18,11 @@ import { useBenchmarkData } from "@/hooks/useBenchmarkData";
 import { useTimeTravel } from "@/hooks/useTimeTravel";
 
 const ALGORITHMS: AlgorithmOption[] = [
-  { id: "F5:optimized_o1", label: "F5 Optimized Θ(1)" },
   { id: "F5:patched", label: "F5 Unoptimized Θ(2^n)" },
-  { id: "F8:optimized_matrix", label: "F8 Optimized 2×2 Matrix Θ(log n)" },
-  { id: "F8:optimized_dp", label: "F8 Optimized Iterative DP Θ(n)" },
+  { id: "F5:optimized_o1", label: "F5 Optimized Θ(1)" },
   { id: "F8:patched", label: "F8 Unoptimized Recursion Θ(φ^n)" },
+  { id: "F8:optimized_dp", label: "F8 Optimized Iterative DP Θ(n)" },
+  { id: "F8:optimized_matrix", label: "F8 Optimized 2×2 Matrix Θ(log n)" },
 ];
 
 function parseAlgId(raw: string): { fid: FragmentId; variant: FragmentVariant } {
@@ -38,9 +38,9 @@ export function Task43Arena() {
   const { data: benchmarks } = useBenchmarkData();
 
   const [nVal, setNVal] = useState<number>(40);
-  const [primaryAlg, setPrimaryAlg] = useState<string>("F8:optimized_matrix");
-  const [vsMode, setVsMode] = useState(true);
-  const [secondaryAlg, setSecondaryAlg] = useState<string>("F8:optimized_dp");
+  const [primaryAlg, setPrimaryAlg] = useState<string>("F5:patched");
+  const [vsMode, setVsMode] = useState(false);
+  const [secondaryAlg, setSecondaryAlg] = useState<string>("F5:optimized_o1");
 
   const primaryParsed = parseAlgId(primaryAlg);
   const secondaryParsed = parseAlgId(secondaryAlg);

@@ -169,7 +169,7 @@ export function Task33Arena() {
 
   const [heightN, setHeightN] = useState<number>(6);
   const [primaryAlg, setPrimaryAlg] = useState<Task33Algorithm>("naive_recursion");
-  const [vsMode, setVsMode] = useState(true);
+  const [vsMode, setVsMode] = useState(false);
   const [secondaryAlg, setSecondaryAlg] = useState<Task33Algorithm>("iterative_dp");
 
   const primaryRun = useMemo(

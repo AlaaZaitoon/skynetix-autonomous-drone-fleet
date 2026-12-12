@@ -18,8 +18,8 @@ import { useBenchmarkData } from "@/hooks/useBenchmarkData";
 import { useTimeTravel } from "@/hooks/useTimeTravel";
 
 const ALGORITHMS: AlgorithmOption[] = [
-  { id: "optimized_prefix_bs", label: "Version 2: Prefix Sums + Binary Search" },
   { id: "naive_subset_scan", label: "Version 1: Naive Subset Full Rescan" },
+  { id: "optimized_prefix_bs", label: "Version 2: Prefix Sums + Binary Search" },
 ];
 
 type PresetId = "hand_trace" | "dense_hangar";
@@ -183,9 +183,9 @@ export function Task22Arena() {
   const { data: benchmarks } = useBenchmarkData();
 
   const [presetId, setPresetId] = useState<PresetId>("hand_trace");
-  const [primaryAlg, setPrimaryAlg] = useState<Task22Algorithm>("optimized_prefix_bs");
-  const [vsMode, setVsMode] = useState(true);
-  const [secondaryAlg, setSecondaryAlg] = useState<Task22Algorithm>("naive_subset_scan");
+  const [primaryAlg, setPrimaryAlg] = useState<Task22Algorithm>("naive_subset_scan");
+  const [vsMode, setVsMode] = useState(false);
+  const [secondaryAlg, setSecondaryAlg] = useState<Task22Algorithm>("optimized_prefix_bs");
 
   const activeInput = PRESETS[presetId].input;
   const primaryRun = useMemo(

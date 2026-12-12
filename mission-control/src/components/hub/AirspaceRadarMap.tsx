@@ -276,11 +276,11 @@ export function AirspaceRadarMap() {
             </div>
 
             {/* Canvas Radar Layer + Floating Desktop Sector Stations */}
-            <div className="relative my-3.5 min-h-[280px] flex-1 sm:min-h-[360px]">
+            <div className="relative my-3.5 h-[280px] sm:h-[380px]">
               <canvas
                 ref={canvasRef}
                 aria-hidden="true"
-                className="h-full w-full rounded-2xl border border-[#E5E2D9] bg-[#FAF9F5]"
+                className="absolute inset-0 h-full w-full rounded-2xl border border-[#E5E2D9] bg-[#FAF9F5]"
               />
 
               {/* Central Medallion */}

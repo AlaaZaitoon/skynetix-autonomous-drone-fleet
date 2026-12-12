@@ -14,9 +14,9 @@ import { useBenchmarkData } from "@/hooks/useBenchmarkData";
 import { useTimeTravel } from "@/hooks/useTimeTravel";
 
 const ALGORITHMS: AlgorithmOption[] = [
+  { id: "append_resort", label: "Strategy A: Append & Re-Sort" },
   { id: "two_pointer", label: "Strategy B: Two-Pointer O(n+m)" },
   { id: "binary_insert_shift", label: "Strategy C: Binary Insert + Shift" },
-  { id: "append_resort", label: "Strategy A: Append & Re-Sort" },
 ];
 
 type PresetId = "micro_m1" | "small_m5" | "sqrt_m" | "balanced" | "disjoint_min" | "interleaved_max";
@@ -288,9 +288,9 @@ export function Task14Arena() {
   const [batchText, setBatchText] = useState("5, 40");
   const [customError, setCustomError] = useState<string | null>(null);
 
-  const [primaryAlg, setPrimaryAlg] = useState<Task14Algorithm>("two_pointer");
-  const [vsMode, setVsMode] = useState(true);
-  const [secondaryAlg, setSecondaryAlg] = useState<Task14Algorithm>("binary_insert_shift");
+  const [primaryAlg, setPrimaryAlg] = useState<Task14Algorithm>("append_resort");
+  const [vsMode, setVsMode] = useState(false);
+  const [secondaryAlg, setSecondaryAlg] = useState<Task14Algorithm>("two_pointer");
 
   const primaryRun = useMemo(
     () => generateTask14Trace(master, batch, primaryAlg),
