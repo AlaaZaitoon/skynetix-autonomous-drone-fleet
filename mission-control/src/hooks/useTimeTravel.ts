@@ -147,13 +147,16 @@ export function useTimeTravel<TState>(
         (target.isContentEditable ||
           Boolean(
             target.closest(
-              "input, textarea, select, button, a, [role='listbox'], [role='option'], [role='slider'], [data-no-playback-keys='true']"
+              "input, textarea, select, [role='listbox'], [role='option'], [role='slider'], [data-no-playback-keys='true']"
             )
           ))
       ) {
         return;
       }
       if (e.code === "Space") {
+        if (target && target.closest("button, a")) {
+          return;
+        }
         e.preventDefault();
         togglePlay();
       } else if (e.code === "ArrowRight") {

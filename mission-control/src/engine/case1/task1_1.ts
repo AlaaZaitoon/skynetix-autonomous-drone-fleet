@@ -255,6 +255,8 @@ export function generateTask11Trace(
     let k = low;
     while (i < left.length && j < right.length) {
       counters.comparisons += 1;
+      const leftPos = k;
+      const rightPos = k + (left.length - i);
       push(
         "compare",
         5,
@@ -262,25 +264,33 @@ export function generateTask11Trace(
         "compare",
         arr,
         {
-          comparePair: [low + i, mid + 1 + j],
+          comparePair: [leftPos, rightPos],
           activeRange: [low, high],
           adaptiveDecision: decisionTag,
         },
         left[i].ratio / maxRatio
       );
       if (left[i].ratio >= right[j].ratio) {
-        arr[k++] = left[i++];
+        i++;
+        k++;
       } else {
-        arr[k++] = right[j++];
+        // Move right[j] from rightPos into k while shifting unmerged left[i..] right,
+        // keeping arr a strict permutation with zero duplicate IDs at every step.
+        const [picked] = arr.splice(rightPos, 1);
+        arr.splice(k, 0, picked);
+        j++;
+        k++;
       }
       counters.shifts += 1;
     }
     while (i < left.length) {
-      arr[k++] = left[i++];
+      i++;
+      k++;
       counters.shifts += 1;
     }
     while (j < right.length) {
-      arr[k++] = right[j++];
+      j++;
+      k++;
       counters.shifts += 1;
     }
     push(

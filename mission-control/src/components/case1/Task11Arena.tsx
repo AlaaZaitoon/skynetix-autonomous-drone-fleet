@@ -248,7 +248,7 @@ function DroneSquadronStage({
             return (
               <motion.div
                 key={order.id}
-                layout
+                layout="position"
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 className={`relative flex flex-col items-center justify-between rounded-xl border px-1.5 py-2 transition-colors ${cardTone} ${
                   inActiveRange ? "opacity-100" : "opacity-40"

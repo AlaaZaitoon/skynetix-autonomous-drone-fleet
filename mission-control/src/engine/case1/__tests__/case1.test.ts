@@ -30,6 +30,14 @@ describe("Case 1 TypeScript Trace Engines", () => {
     ];
     for (const alg of algs) {
       const run = generateTask11Trace(sample, alg);
+      for (const s of run.steps) {
+        const ids = s.state.orders.map((o) => o.id);
+        assert.equal(
+          new Set(ids).size,
+          sample.length,
+          `${alg} step ${s.stepIndex} duplicated order IDs: ${ids.join(",")}`
+        );
+      }
       const last = run.steps[run.steps.length - 1];
       assert.deepEqual(
         last.state.orders.map((o) => o.ratio),
