@@ -77,7 +77,7 @@ function ArenaProvider<TState>({
 }) {
   return (
     <ArenaContext value={value as ArenaContextValue}>
-      <div className="mx-auto flex w-full max-w-[1480px] flex-1 flex-col gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
+      <div className="mx-auto flex w-full max-w-[1660px] flex-1 flex-col gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4 lg:px-8">
         {children}
       </div>
     </ArenaContext>

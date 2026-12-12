@@ -46,7 +46,7 @@ export function MissionNavbar({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E4E1D8] bg-[#F6F5F0]/92 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-2.5">
+      <div className="mx-auto flex max-w-[1660px] items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-2.5 lg:px-8">
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <Link
             href="/"
